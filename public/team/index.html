@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Contact the founders · sehn.ai</title>
+  <meta name="description" content="Diana Schaffer and Anton Vattay, the founders of sehn.ai: phone, WhatsApp, email, LinkedIn, and contact cards to save.">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://sehn.ai/team/">
+  <meta name="theme-color" content="#FFFFFF">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sehn.ai/team/">
+  <meta property="og:site_name" content="sehn.ai">
+  <meta property="og:title" content="Contact the founders of sehn.ai">
+  <meta property="og:description" content="Diana Schaffer and Anton Vattay: phone, WhatsApp, email, LinkedIn.">
+  <meta property="og:image" content="https://sehn.ai/og-image.png">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="fonts/mulish-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/mulish-800.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face { font-family: "Mulish"; src: url("fonts/mulish-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+    @font-face { font-family: "Mulish"; src: url("fonts/mulish-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+    @font-face { font-family: "Mulish"; src: url("fonts/mulish-800.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+
+    :root {
+      --ink: #111111;
+      --grey: #6B6B6B;
+      --line: #E4E4E4;
+      --pink: #EC8DB4;
+      --pink-dark: #C2457A;
+      --petrol: #6FC9C2;
+      --tint: #FDF0F5;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0; background: #FFFFFF; color: var(--ink);
+      font: 400 17px/1.5 "Mulish", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid var(--petrol); outline-offset: 2px; }
+
+    .page { max-width: 1040px; margin: 0 auto; padding: 20px 22px 40px; padding-left: max(22px, env(safe-area-inset-left)); padding-right: max(22px, env(safe-area-inset-right)); }
+
+    .top { padding-bottom: 14px; border-bottom: 3px solid var(--pink); }
+    .brand { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; }
+    .brand svg { width: 48px; height: 28px; display: block; }
+    .brand .word { font-weight: 800; font-size: 24px; letter-spacing: -0.01em; }
+
+    h1 { font-weight: 800; font-size: clamp(32px, 8.4vw, 48px); line-height: 1.08; letter-spacing: -0.02em; margin: 30px 0 10px; }
+    .lead { margin: 0 0 8px; max-width: 34em; }
+    h2 { margin: 0; font-weight: 800; font-size: 25px; line-height: 1.15; letter-spacing: -0.01em; }
+
+    /* founders */
+    .founders { display: grid; gap: 8px; }
+    .person { padding-top: 30px; }
+    .who { display: flex; align-items: center; gap: 18px; margin-bottom: 14px; }
+    .who img { width: 112px; height: 112px; object-fit: cover; display: block; flex: none; background: #EEE; }
+    .who .role { margin: 3px 0 0; color: var(--pink-dark); font-weight: 700; }
+
+    .rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+    .rows li { border-bottom: 1px solid var(--line); }
+    .rows a, .rows .static {
+      display: grid; grid-template-columns: 96px 1fr auto; align-items: center; gap: 10px;
+      min-height: 54px; padding: 8px 4px; text-decoration: none;
+    }
+    .rows a:hover { background: var(--tint); }
+    .rows .k { color: var(--grey); font-size: 15px; }
+    .rows .v { font-weight: 700; overflow-wrap: anywhere; }
+    .rows .go { color: var(--pink-dark); font-weight: 800; }
+
+    .save, .alt {
+      display: flex; align-items: center; justify-content: center; width: 100%;
+      min-height: 54px; margin-top: 16px; padding: 12px 18px;
+      background: var(--pink); color: var(--ink); text-decoration: none;
+      font: 800 17px/1.2 "Mulish", system-ui, sans-serif; border: 0; border-radius: 0; cursor: pointer;
+    }
+    .save:hover { background: #E679A6; }
+    .alt { background: #FFFFFF; border: 2px solid var(--ink); margin-top: 10px; }
+    .alt:hover { background: var(--tint); }
+    .fine { color: var(--grey); font-size: 13px; margin: 10px 0 0; }
+
+    /* QR codes, folded */
+    details.qr summary { list-style: none; cursor: pointer; color: var(--pink-dark); font-weight: 700; padding: 14px 0 4px; display: inline-block; }
+    details.qr summary::-webkit-details-marker { display: none; }
+    details.qr summary::after { content: " ↓"; }
+    details.qr[open] summary::after { content: " ↑"; }
+    details.qr .t-hide, details.qr[open] .t-show { display: none; }
+    details.qr[open] .t-hide { display: inline; }
+    .qrs { display: flex; flex-wrap: wrap; gap: 18px 20px; padding: 12px 0 4px; }
+    .qrs figure { margin: 0; text-align: center; width: calc(50% - 10px); max-width: 200px; }
+    .qrs img { width: 100%; height: auto; aspect-ratio: 1; display: block; image-rendering: pixelated; }
+    .qrs figcaption { font-size: 14px; color: var(--grey); margin-top: 6px; }
+
+    /* send your contact */
+    .send { margin-top: 46px; padding-top: 18px; border-top: 3px solid var(--pink); max-width: 560px; }
+    .send > p { margin: 8px 0 16px; }
+    .tos { border: 0; padding: 0; margin: 0 0 14px; display: flex; gap: 22px; align-items: center; flex-wrap: wrap; }
+    .tos legend { float: left; margin-right: 6px; color: var(--grey); font-size: 15px; padding: 0; }
+    .to { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; min-height: 44px; cursor: pointer; }
+    .to input { width: 20px; height: 20px; accent-color: var(--pink-dark); margin: 0; }
+    .field { display: block; margin-bottom: 12px; }
+    .field span { display: block; color: var(--grey); font-size: 15px; margin-bottom: 4px; }
+    .field input {
+      width: 100%; min-height: 50px; padding: 10px 12px; font: 400 17px/1.3 "Mulish", system-ui, sans-serif; color: var(--ink);
+      border: 1px solid #BDBDBD; border-radius: 0; background: #FFFFFF; -webkit-appearance: none; appearance: none;
+    }
+    .field input:focus { outline: 3px solid var(--petrol); outline-offset: 0; border-color: var(--ink); }
+    .err { color: var(--pink-dark); font-weight: 700; margin: 4px 0 0; min-height: 0; }
+    .err:empty { display: none; }
+
+    /* company */
+    .company { margin-top: 46px; padding-top: 18px; border-top: 3px solid var(--petrol); }
+    .company h2 { margin-bottom: 12px; }
+
+    footer { margin-top: 40px; color: var(--grey); font-size: 14px; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+    footer a { color: var(--grey); }
+
+    @media (min-width: 860px) {
+      .page { padding-top: 32px; }
+      .founders { grid-template-columns: 1fr 1fr; gap: 56px; }
+      .company .rows { max-width: calc(50% - 28px); }
+      .person .save, .company .save { width: auto; display: inline-flex; }
+      .btns { display: flex; gap: 10px; flex-wrap: wrap; }
+      .btns .save, .btns .alt { width: auto; margin-top: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="top">
+      <a class="brand" href="https://sehn.ai/" aria-label="sehn.ai home">
+        <svg viewBox="96 62 214 126" aria-hidden="true"><defs><radialGradient id="irisT" cx="0.42" cy="0.38"><stop offset="0" stop-color="#F7D3DE"/><stop offset="0.65" stop-color="#E7A1B6"/><stop offset="1" stop-color="#8E2F55"/></radialGradient></defs><circle cx="200" cy="138" r="34" fill="url(#irisT)"/><circle cx="200" cy="138" r="13" fill="#0E1726"/><path d="M188,118 Q190,126 197,128 Q190,130 188,138 Q186,130 179,128 Q186,126 188,118 Z" fill="#FFF8EC"/><path d="M104,146 Q200,58 296,146" fill="none" stroke="#16202E" stroke-width="9" stroke-linecap="round"/><path d="M118,152 Q200,196 282,152" fill="none" stroke="#16202E" stroke-width="6" stroke-linecap="round" opacity="0.7"/><g fill="none" stroke="#16202E" stroke-width="6" stroke-linecap="round"><path d="M238,109 Q243,90 256,82"/><path d="M258,118 Q266,100 280,96"/><path d="M277,130 Q288,116 302,114"/></g></svg>
+        <span class="word">sehn.ai</span>
+      </a>
+    </header>
+
+    <main>
+      <h1>Contact the founders</h1>
+      <p class="lead">We are building a brain-inspired visual system for robots and other machines. Call, text or write to us directly.</p>
+
+      <div class="founders">
+        <section class="person" aria-labelledby="diana">
+          <div class="who">
+            <img src="diana.jpg" width="112" height="112" alt="Dr. Diana Schaffer">
+            <div>
+              <h2 id="diana">Dr. Diana Schaffer</h2>
+              <p class="role">Co-founder &amp; CEO</p>
+            </div>
+          </div>
+          <ul class="rows">
+            <li><a href="tel:+13412502790"><span class="k">Call (US)</span><span class="v">+1 (341) 250-2790</span><span class="go" aria-hidden="true">→</span></a></li>
+            <li><a href="https://wa.me/4369981239624?text=Hi%20Diana%2C%20"><span class="k">WhatsApp</span><span class="v">+43 699 8123 9624</span><span class="go" aria-hidden="true">→</span></a></li>
+            <li><a href="sms:+13412502790?&amp;body=Hi%20Diana%2C%20"><span class="k">Text (SMS)</span><span class="v">+1 (341) 250-2790</span><span class="go" aria-hidden="true">→</span></a></li>
+            <li><a href="mailto:diana@mindsprings.ai"><span class="k">Email</span><span class="v">diana@mindsprings.ai</span><span class="go" aria-hidden="true">→</span></a></li>
+            <li><a href="https://www.linkedin.com/in/dianaschaffer/"><span class="k">LinkedIn</span><span class="v">in/dianaschaffer</span><span class="go" aria-hidden="true">→</span></a></li>
+            <li><a href="https://www.youtube.com/@dr.dianaschaffer1066"><span class="k">YouTube</span><span class="v">@dr.dianaschaffer1066</span><span class="go" aria-hidden="true">→</span></a></li>
+            <li><a href="https://dianaschaffer.at"><span class="k">Website</span><span class="v">dianaschaffer.at</span><span class="go" aria-hidden="true">→</span></a></li>
+          </ul>
+          <a class="save" href="diana.vcf">Save Diana’s contact</a>
+          <details class="qr"><summary><span class="t-show">Show QR codes</span><span class="t-hide">Hide QR codes</span></summary>
+            <div class="qrs"><figure><img src="qr-diana-contact.svg" width="200" height="200" alt="QR code that saves Diana’s contact"><figcaption>Scan to save the contact</figcaption></figure><figure><img src="qr-diana-linkedin.svg" width="200" height="200" alt="QR code to Diana’s LinkedIn"><figcaption>Scan for LinkedIn</figcaption></figure></div>
+          </details>
+          
+        </section>
+        <section class="person" aria-labelledby="anton">
+          <div class="who">
+            <img src="anton.jpg" width="112" height="112" alt="Anton Vattay">
+            <div>
+              <h2 id="anton">Anton Vattay</h2>
+              <p class="role">Co-founder &amp; CTO</p>
+            </div>
+          </div>
+          <ul class="rows">
+            <li><a href="tel:+19734202766"><span class="k">Call (US)</span><span class="v">+1 (973) 420-2766</span><span class="go" aria-hidden="true">→</span></a></li>
+            <li><a href="https://wa.me/19734202766?text=Hi%20Anton%2C%20"><span class="k">WhatsApp</span><span class="v">+1 (973) 420-2766</span><span class="go" aria-hidden="true">→</span></a></li>
+            <li><a href="sms:+19734202766?&amp;body=Hi%20Anton%2C%20"><span class="k">Text (SMS)</span><span class="v">+1 (973) 420-2766</span><span class="go" aria-hidden="true">→</span></a></li>
+            <li><a href="mailto:anton@mindsprings.ai"><span class="k">Email</span><span class="v">anton@mindsprings.ai</span><span class="go" aria-hidden="true">→</span></a></li>
+            <li><a href="https://www.linkedin.com/in/avattay/"><span class="k">LinkedIn</span><span class="v">in/avattay</span><span class="go" aria-hidden="true">→</span></a></li>
+          </ul>
+          <a class="save" href="anton.vcf">Save Anton’s contact</a>
+          <details class="qr"><summary><span class="t-show">Show QR codes</span><span class="t-hide">Hide QR codes</span></summary>
+            <div class="qrs"><figure><img src="qr-anton-contact.svg" width="200" height="200" alt="QR code that saves Anton’s contact"><figcaption>Scan to save the contact</figcaption></figure><figure><img src="qr-anton-linkedin.svg" width="200" height="200" alt="QR code to Anton’s LinkedIn"><figcaption>Scan for LinkedIn</figcaption></figure></div>
+          </details>
+          
+        </section>
+      </div>
+
+      <section class="send" aria-labelledby="send-t">
+        <h2 id="send-t">Send us your contact</h2>
+        <p>Fill in what you like and send it to us in one tap. It opens in your own WhatsApp, SMS or email app; this page stores nothing.</p>
+        <form id="send" novalidate>
+          <fieldset class="tos"><legend>Send to</legend>
+            <label class="to"><input type="radio" name="to" value="diana" checked> Diana</label>
+<label class="to"><input type="radio" name="to" value="anton"> Anton</label>
+          </fieldset>
+          <label class="field"><span>Your name *</span><input name="name" autocomplete="name" required></label>
+          <label class="field"><span>Company</span><input name="company" autocomplete="organization"></label>
+          <label class="field"><span>Phone</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel"></label>
+          <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" inputmode="email"></label>
+          <label class="field"><span>LinkedIn</span><input name="linkedin" inputmode="url" placeholder="linkedin.com/in/…" autocapitalize="off"></label>
+          <label class="field"><span>Where did we meet?</span><input name="met" placeholder="e.g. Humanoids Summit"></label>
+          <p class="err" id="send-err" role="alert"></p>
+          <div class="btns">
+            <button type="submit" value="wa" class="save">Send by WhatsApp</button>
+            <button type="submit" value="sms" class="alt">Send by SMS</button>
+            <button type="submit" value="mail" class="alt">Send by email</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="company" aria-labelledby="co">
+        <h2 id="co">sehn.ai</h2>
+        <ul class="rows">
+          <li><a href="https://sehn.ai/"><span class="k">Website</span><span class="v">www.sehn.ai</span><span class="go" aria-hidden="true">→</span></a></li>
+          <li><a href="https://mindsprings.ai/"><span class="k">Mindsprings</span><span class="v">mindsprings.ai</span><span class="go" aria-hidden="true">→</span></a></li>
+          <li><a href="https://serenity.how/"><span class="k">Serenity</span><span class="v">serenity.how</span><span class="go" aria-hidden="true">→</span></a></li>
+          <li><a href="https://www.linkedin.com/company/mind-springs-ai/"><span class="k">LinkedIn</span><span class="v">Mindsprings</span><span class="go" aria-hidden="true">→</span></a></li>
+          <li><a href="mailto:office@mindsprings.ai"><span class="k">Email</span><span class="v">office@mindsprings.ai</span><span class="go" aria-hidden="true">→</span></a></li>
+          <li><span class="static"><span class="k">Company</span><span class="v">Mindsprings LLC · <span style="white-space:nowrap">San Francisco</span></span><span></span></span></li>
+        </ul>
+        <a class="save" href="sehn-ai.vcf">Save sehn.ai as one contact</a>
+        <p class="fine">One card with both of us: phones, emails and links.</p>
+        <details class="qr"><summary><span class="t-show">Show the QR code for this page</span><span class="t-hide">Hide the QR code</span></summary>
+          <div class="qrs"><figure><img src="qr-team.svg" width="200" height="200" alt="QR code for this page">
+            <figcaption>www.sehn.ai/team</figcaption></figure></div>
+        </details>
+      </section>
+    </main>
+
+    <footer>
+      <span>© 2026 Mindsprings LLC</span>
+      <a href="/imprint.html">Imprint &amp; privacy</a>
+    </footer>
+  </div>
+
+  <script>
+  // "Send us your contact": builds a message and opens it in the visitor's own WhatsApp, SMS or email app.
+  (function () {
+    var T = {"diana": {"first": "Diana", "wa": "4369981239624", "sms": "+13412502790", "mail": "diana@mindsprings.ai"}, "anton": {"first": "Anton", "wa": "19734202766", "sms": "+19734202766", "mail": "anton@mindsprings.ai"}};
+    var form = document.getElementById('send'), err = document.getElementById('send-err');
+    if (!form) return;
+    function v(n) { var el = form.elements[n]; return el ? el.value.trim() : ''; }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var how = (e.submitter && e.submitter.value) || 'wa';
+      var toEl = form.querySelector('input[name="to"]:checked');
+      var t = T[toEl ? toEl.value : Object.keys(T)[0]];
+      if (!v('name')) { err.textContent = 'Please add your name.'; form.elements.name.focus(); return; }
+      err.textContent = '';
+      var who = v('name') + (v('company') ? ' (' + v('company') + ')' : '');
+      var lines = ['Hi ' + t.first + ', this is ' + who + '.'];
+      if (v('met')) lines.push('We met at ' + v('met') + '.');
+      var details = [];
+      if (v('phone')) details.push('Phone: ' + v('phone'));
+      if (v('email')) details.push('Email: ' + v('email'));
+      if (v('linkedin')) details.push('LinkedIn: ' + v('linkedin'));
+      if (details.length) lines.push('', 'My contact:'), Array.prototype.push.apply(lines, details);
+      lines.push('', '(sent from sehn.ai/team)');
+      var text = encodeURIComponent(lines.join('\n'));
+      var url;
+      if (how === 'wa') url = 'https://wa.me/' + t.wa + '?text=' + text;
+      else if (how === 'sms') url = 'sms:' + t.sms + '?&body=' + text;
+      else url = 'mailto:' + t.mail + '?subject=' + encodeURIComponent('Contact from sehn.ai/team: ' + who) + '&body=' + text;
+      window.location.href = url;
+    });
+  })();
+  </script>
+</body>
+</html>
