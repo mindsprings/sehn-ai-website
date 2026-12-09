@@ -112,6 +112,8 @@
     .field input:focus { outline: 3px solid var(--petrol); outline-offset: 0; border-color: var(--ink); }
     .err { color: var(--pink-dark); font-weight: 700; margin: 4px 0 0; min-height: 0; }
     .err:empty { display: none; }
+    .or { margin: 26px 0 0; padding-top: 16px; border-top: 1px solid var(--line); }
+    .or p:first-child { margin: 0 0 4px; font-weight: 700; }
 
     /* company */
     .company { margin-top: 46px; padding-top: 18px; border-top: 3px solid var(--petrol); }
@@ -212,6 +214,11 @@
             <button type="submit" value="mail" class="alt" id="send-mail">Send by email</button>
           </div>
           <p class="fine" id="both-note" hidden>WhatsApp reaches one person at a time. To reach both of us, send by SMS or email.</p>
+          <div class="or">
+            <p>Want a card like this for yourself?</p>
+            <button type="button" class="alt" id="make-own">Make me a card like this</button>
+            <p class="fine">Free. It uses the details above. No app, no sign-up.</p>
+          </div>
         </form>
       </section>
 
@@ -256,6 +263,17 @@
       mail.className = noWa ? 'save' : 'alt';
     }
     form.addEventListener('change', sync); sync();
+    // "Make me a card like this": opens sehn.ai/card with the visitor's details filled in (same link format as card/card.js).
+    var mk = document.getElementById('make-own');
+    if (mk) mk.addEventListener('click', function () {
+      var toEl = form.querySelector('input[name="to"]:checked');
+      var t = T[toEl ? toEl.value : Object.keys(T)[0]];
+      var f = [v('name'), '', v('company'), v('phone'), '=', v('email'), v('linkedin')].join('\n').replace(/\n+$/, '');
+      var b = new TextEncoder().encode(f), s = '';
+      for (var i = 0; i < b.length; i++) s += String.fromCharCode(b[i]);
+      try { sessionStorage.setItem('sehn.card.from', JSON.stringify({ url: location.href, first: t.first })); } catch (e) {}
+      location.href = '/card/#n' + btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    });
     function smsUrl(nums, text) {
       if (nums.length < 2) return 'sms:' + nums[0] + '?&body=' + text;
       var apple = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent);
