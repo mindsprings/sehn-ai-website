@@ -34,6 +34,7 @@
       --tint: #FDF0F5;
     }
     * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
     html { -webkit-text-size-adjust: 100%; }
     body {
       margin: 0; background: #FFFFFF; color: var(--ink);
@@ -98,8 +99,8 @@
     /* send your contact */
     .send { margin-top: 46px; padding-top: 18px; border-top: 3px solid var(--pink); max-width: 560px; }
     .send > p { margin: 8px 0 16px; }
-    .tos { border: 0; padding: 0; margin: 0 0 14px; display: flex; gap: 22px; align-items: center; flex-wrap: wrap; }
-    .tos legend { float: left; margin-right: 6px; color: var(--grey); font-size: 15px; padding: 0; }
+    .tos { border: 0; padding: 0; margin: 0 0 14px; display: flex; gap: 0 22px; align-items: center; flex-wrap: wrap; }
+    .tos legend { display: block; width: 100%; margin: 0 0 2px; color: var(--grey); font-size: 15px; padding: 0; }
     .to { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; min-height: 44px; cursor: pointer; }
     .to input { width: 20px; height: 20px; accent-color: var(--pink-dark); margin: 0; }
     .field { display: block; margin-bottom: 12px; }
@@ -196,6 +197,7 @@
           <fieldset class="tos"><legend>Send to</legend>
             <label class="to"><input type="radio" name="to" value="diana" checked> Diana</label>
 <label class="to"><input type="radio" name="to" value="anton"> Anton</label>
+            <label class="to"><input type="radio" name="to" value="both"> Both of us</label>
           </fieldset>
           <label class="field"><span>Your name *</span><input name="name" autocomplete="name" required></label>
           <label class="field"><span>Company</span><input name="company" autocomplete="organization"></label>
@@ -205,10 +207,11 @@
           <label class="field"><span>Where did we meet?</span><input name="met" placeholder="e.g. Humanoids Summit"></label>
           <p class="err" id="send-err" role="alert"></p>
           <div class="btns">
-            <button type="submit" value="wa" class="save">Send by WhatsApp</button>
+            <button type="submit" value="wa" class="save" id="send-wa">Send by WhatsApp</button>
             <button type="submit" value="sms" class="alt">Send by SMS</button>
-            <button type="submit" value="mail" class="alt">Send by email</button>
+            <button type="submit" value="mail" class="alt" id="send-mail">Send by email</button>
           </div>
+          <p class="fine" id="both-note" hidden>WhatsApp reaches one person at a time. To reach both of us, send by SMS or email.</p>
         </form>
       </section>
 
@@ -240,10 +243,25 @@
   <script>
   // "Send us your contact": builds a message and opens it in the visitor's own WhatsApp, SMS or email app.
   (function () {
-    var T = {"diana": {"first": "Diana", "wa": "4369981239624", "sms": "+13412502790", "mail": "diana@mindsprings.ai"}, "anton": {"first": "Anton", "wa": "19734202766", "sms": "+19734202766", "mail": "anton@mindsprings.ai"}};
+    var T = {"diana": {"first": "Diana", "wa": "4369981239624", "sms": ["+13412502790"], "mail": "diana@mindsprings.ai"}, "anton": {"first": "Anton", "wa": "19734202766", "sms": ["+19734202766"], "mail": "anton@mindsprings.ai"}, "both": {"first": "Diana and Anton", "wa": "", "sms": ["+13412502790", "+19734202766"], "mail": "diana@mindsprings.ai,anton@mindsprings.ai"}};
     var form = document.getElementById('send'), err = document.getElementById('send-err');
     if (!form) return;
     function v(n) { var el = form.elements[n]; return el ? el.value.trim() : ''; }
+    var wa = document.getElementById('send-wa'), mail = document.getElementById('send-mail'), note = document.getElementById('both-note');
+    // "Both of us": WhatsApp links reach one person only, so offer SMS (group) and email (both addresses).
+    function sync() {
+      var toEl = form.querySelector('input[name="to"]:checked');
+      var noWa = !T[toEl ? toEl.value : Object.keys(T)[0]].wa;
+      wa.hidden = noWa; note.hidden = !(toEl && toEl.value === 'both');
+      mail.className = noWa ? 'save' : 'alt';
+    }
+    form.addEventListener('change', sync); sync();
+    function smsUrl(nums, text) {
+      if (nums.length < 2) return 'sms:' + nums[0] + '?&body=' + text;
+      var apple = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent);
+      return apple ? 'sms://open?addresses=' + nums.join(',') + '&body=' + text
+                   : 'sms:' + nums.join(',') + '?body=' + text;
+    }
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var how = (e.submitter && e.submitter.value) || 'wa';
@@ -262,8 +280,8 @@
       lines.push('', '(sent from sehn.ai/team)');
       var text = encodeURIComponent(lines.join('\n'));
       var url;
-      if (how === 'wa') url = 'https://wa.me/' + t.wa + '?text=' + text;
-      else if (how === 'sms') url = 'sms:' + t.sms + '?&body=' + text;
+      if (how === 'wa' && t.wa) url = 'https://wa.me/' + t.wa + '?text=' + text;
+      else if (how === 'sms' && t.sms.length) url = smsUrl(t.sms, text);
       else url = 'mailto:' + t.mail + '?subject=' + encodeURIComponent('Contact from sehn.ai/team: ' + who) + '&body=' + text;
       window.location.href = url;
     });
