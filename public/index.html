@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>sehn.ai · Every AI that sees should see like we do</title>
-  <meta name="description" content="Giving AI a sense of shape, distance and how things fit together. Biologically inspired visual-spatial perception for AI agents.">
+  <title>sehn.ai · Machine vision that keeps up with a changing world</title>
+  <meta name="description" content="Sehn is a live vision system for robots and AI agents, modelled on how we see. It is built to keep seeing the same thing when the light, the place or the camera changes. Join the MCP waitlist, or talk to us about your robots.">
   <link rel="canonical" href="https://sehn.ai/">
   <meta name="theme-color" content="#0A111D">
 
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sehn.ai/">
   <meta property="og:site_name" content="sehn.ai">
-  <meta property="og:title" content="sehn.ai · Every AI that sees should see like we do">
-  <meta property="og:description" content="Giving AI a sense of shape, distance and how things fit together.">
+  <meta property="og:title" content="sehn.ai · Machine vision that keeps up with a changing world">
+  <meta property="og:description" content="A live vision system for robots and AI agents, modelled on how we see. Join the MCP waitlist, or talk to us about your robots.">
   <meta property="og:image" content="https://sehn.ai/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -91,7 +91,7 @@
     .footer .credits { max-width: 40em; margin: 24px auto 0; font-family: var(--label); font-style: italic; text-transform: none; letter-spacing: 0; font-size: 17px; line-height: 1.5; color: var(--on-dark-2); }
     .footer .credits a { color: var(--on-dark); }
     /* the way on from the retina to the cortex: no page over it, just the scroll that carries the camera */
-    .journey { position: relative; height: 220vh; }
+    .journey { position: relative; height: 90vh; }
     /* a pause in the page, for Plate III to be drawn */
     .breath { position: relative; height: 130vh; }   /* the pause where adaptive resonance plays out */
 
@@ -220,6 +220,226 @@
     }
 
     .hud { position: fixed; top: 76px; left: 8px; z-index: 60; margin: 0; padding: 6px 8px; font: 12px/1.35 ui-monospace, monospace; color: #CFE; background: rgba(0, 0, 0, .55); border-radius: 6px; pointer-events: none; }
+
+    /* ---------- v6 (Dec 2026): the product first, on night blue; the journey into the eye after it, for whoever wants it ---------- */
+    .track { height: 300vh; }        /* the dive: about two screens from the eye into the forest */
+    .breath { height: 100vh; }       /* the pause for Plate III, shorter */
+
+    /* the first screen: the eye, the thesis and three ways on; the copy scrolls away with it */
+    .front { position: relative; z-index: 1; height: calc(100vh - var(--header-h)); height: calc(100svh - var(--header-h)); min-height: 560px; }
+    .front .hero-copy { position: absolute; bottom: calc(2vh + 66px); }
+    .hero-copy h1 { font-size: clamp(34px, 3.3vw, 50px); margin: 0 auto 8px; text-wrap: balance; }
+    .front .hero-copy .eyebrow { text-wrap: balance; }
+    /* a soft pool of night under the copy, so the eye's sparkles pass behind the words, not through them */
+    .front .hero-copy::before, .jcap--start::before { content: ""; position: absolute; z-index: -1; left: 50%; top: -30%; width: min(1240px, 100vw); height: 150%;
+      transform: translateX(-50%); pointer-events: none; background: radial-gradient(closest-side, rgba(10, 17, 29, .94), rgba(10, 17, 29, .84) 52%, rgba(10, 17, 29, 0)); }
+    .front .hero-copy, .jcap--start { isolation: isolate; }
+    .front .hero-copy :is(.eyebrow, h1), .jcap--start :is(.eyebrow, h2) { text-shadow: 0 0 14px #0A111D, 0 0 4px #0A111D; }
+    /* scrolling on, the copy fades as it goes up past the eye (the script sets --ff; dive.js sets the copy's own opacity, so on its children) */
+    .front .hero-copy > *, .front .hero-copy::before, .front .front-cue { opacity: var(--ff, 1); }
+    .front.is-gone :is(.hero-copy > *, .front-cue) { visibility: hidden; }
+    .choices { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 16px; margin-top: 22px; }
+    .door-btn { flex-direction: column; align-items: flex-start; gap: 3px; padding: 10px 20px 12px; text-align: left; line-height: 1.15; }
+    .door-btn small { font: 600 11px/1.2 var(--sans); letter-spacing: .12em; opacity: .8; }
+    .hero-copy .btn--ghost { background: rgba(10, 17, 29, .5); }
+    .door-btn--eye { border-color: var(--rose); color: var(--rose-pale); }
+    .hero-more { margin-top: 16px; font: italic 400 17px/1.3 var(--label); color: var(--on-dark-2); }
+    .hero-more a, .bridge__watch { color: var(--rose); text-decoration: none; border-bottom: 1px dotted currentColor; }
+    .hero-more a:hover, .bridge__watch:hover { color: var(--rose-pale); }
+    .front-cue { position: absolute; left: 50%; bottom: 2vh; transform: translateX(-50%); z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 4px;
+      font: italic 400 16px/1.2 var(--label); color: var(--rose); text-decoration: none; white-space: nowrap; }
+    .front-cue i { position: relative; display: block; width: 3px; height: 32px; background: radial-gradient(circle, var(--rose) 1.3px, transparent 1.7px) 0 0 / 3px 8px repeat-y; }
+    .front-cue i::after { content: ""; position: absolute; left: -3.5px; top: 0; width: 10px; height: 10px; border-radius: 50%; background: var(--rose); animation: cue 1.6s ease-in infinite; }
+    @media (prefers-reduced-motion: reduce) { .front-cue i::after { animation: none; top: 22px; } }
+    @media (max-width: 720px) {
+      .front .hero-copy { bottom: calc(2vh + 60px); }
+      .hero-copy h1 { font-size: 33px; }
+      .choices { gap: 10px; margin-top: 18px; }
+      .hero-copy .door-btn { padding: 8px 13px 10px; font-size: 13px; letter-spacing: .1em; }
+      .hero-copy .door-btn small { font-size: 10px; }
+      .hero-more { font-size: 15.5px; margin-top: 12px; }
+    }
+    /* the dive's own cue says "scroll to look inside": true at the journey's start, not on the first screen */
+    html.v6-front .cue { opacity: 0 !important; visibility: hidden !important; }
+
+    /* ---------- the product, on night blue: it rises over the eye like a curtain, and falls away again before the journey ---------- */
+    .product { position: relative; z-index: 2; padding: 20vh 0 48vh; color: var(--on-dark);
+      background: linear-gradient(to bottom, rgba(10, 17, 29, 0), rgba(10, 17, 29, .96) 26vh, rgba(10, 17, 29, .96) calc(100% - 56vh), rgba(10, 17, 29, 0)); }
+    .slide { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 5vw; align-items: center; max-width: 1180px; margin: 0 auto; padding: 10vh 5vw; min-height: 78vh;
+      scroll-margin-top: var(--header-h); }
+    .slide--flip > .slide__text { order: 2; }
+    .slide--wide { display: block; min-height: 0; }
+    .slide .eyebrow { color: var(--rose); }
+    .slide h2 { font-size: clamp(32px, 3.4vw, 50px); line-height: 1.1; color: var(--on-dark); margin-bottom: 22px; }
+    .slide__text > p { color: var(--on-dark-2); font-size: 18.5px; line-height: 1.6; max-width: 32em; }
+    .slide__text > p + p { margin-top: 14px; }
+    .slide .src { font-size: 14.5px; line-height: 1.5; color: var(--on-dark-3); border-left: 2px solid var(--night-frame); padding-left: 14px; margin-top: 24px; }
+    .slide .src a { color: var(--on-dark-2); }
+    .slide .more { margin-top: 22px; color: var(--rose); }
+    .slide .more:hover { color: var(--rose-pale); }
+    .slide__head { max-width: 780px; margin: 0 auto 42px; text-align: center; }
+    .slide__head .eyebrow { justify-content: center; }
+    .slide__head p { color: var(--on-dark-2); font-size: 18.5px; line-height: 1.6; }
+    @media (max-width: 860px) {
+      .slide { grid-template-columns: 1fr; padding: 9vh 18px; gap: 30px; min-height: 0; }
+      .slide--flip > .slide__text { order: 0; }
+      .product { padding-top: 14vh; }
+    }
+
+    /* the same ball, four times: the problem, drawn */
+    .same { position: relative; background: rgba(251, 249, 244, .97); border-radius: 6px; padding: 22px 22px 18px; color: var(--ink);
+      box-shadow: 0 1px 0 rgba(59, 42, 30, .08), 0 30px 60px -30px rgba(0, 0, 0, .6); transform: rotate(-.6deg); }
+    .same__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 14px; }
+    .same figure { margin: 0; }
+    .same svg { display: block; width: 100%; height: auto; border-radius: 4px; border: 2px solid var(--sketch-ink); }
+    .same figcaption { font-family: var(--label); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); margin-top: 7px; }
+    .same__line { font-family: var(--serif); font-size: 21px; line-height: 1.3; margin: 18px 0 6px; color: var(--ink); }
+    .same small, .duo small { display: block; font-size: 13px; color: var(--ink-3); }
+    .ball-bounce { animation: bounce 1.5s cubic-bezier(.45, 0, .55, 1) infinite; }
+    @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+    .pan { animation: pan 1s linear infinite; }
+    @keyframes pan { from { transform: translateX(0); } to { transform: translateX(-40px); } }
+    .ball-sway { animation: sway 1s ease-in-out infinite alternate; }
+    @keyframes sway { from { transform: translateX(-6px); } to { transform: translateX(6px); } }
+    .zoom { animation: zoom 1.1s linear infinite; }
+    @keyframes zoom { from { transform: translateX(-46px); } to { transform: translateX(46px); } }
+
+    /* Sehn sees all the time; the language model thinks now and then */
+    .duo { margin: 0; background: rgba(251, 249, 244, .97); border-radius: 6px; padding: 24px 24px 18px; color: var(--ink);
+      box-shadow: 0 1px 0 rgba(59, 42, 30, .08), 0 30px 60px -30px rgba(0, 0, 0, .6); transform: rotate(.5deg); }
+    .duo__svg { width: 100%; height: auto; overflow: visible; }
+    .duo__k { font: 400 15px var(--label); letter-spacing: .14em; text-transform: uppercase; fill: var(--ink); }
+    .duo__s { font: italic 400 17px var(--label); fill: var(--plum); }
+    .duo__axis { stroke: var(--paper-dash); stroke-width: 2; stroke-dasharray: .1 7; stroke-linecap: round; }
+    .duo__f { fill: var(--ink); transform-box: fill-box; transform-origin: center; animation: duo-f 6s linear infinite; animation-delay: calc(var(--i) * 6s - 6s); }
+    @keyframes duo-f { 0% { fill: var(--plum); transform: scale(1.6); } 6% { fill: var(--plum-line); transform: scale(1); } 100% { fill: var(--ink); transform: scale(1); } }
+    .duo__t circle { fill: none; stroke: var(--ink); stroke-width: 2.5; }
+    .duo__t .duo__ring { stroke: var(--plum); transform-box: fill-box; transform-origin: center; opacity: 0; animation: duo-t 6s ease-out infinite; animation-delay: calc(var(--i) * 6s - 6s); }
+    @keyframes duo-t { 0% { opacity: .9; transform: scale(1); } 22% { opacity: 0; transform: scale(2.6); } 100% { opacity: 0; transform: scale(2.6); } }
+    .duo__head path { stroke: var(--plum); stroke-width: 2; stroke-dasharray: 2 5; }
+    .duo__head { animation: duo-h 6s linear infinite; }
+    @keyframes duo-h { from { transform: translateX(0); } to { transform: translateX(304px); } }
+    .duo figcaption { margin-top: 12px; font-size: 16px; line-height: 1.5; color: var(--ink-2); }
+    .duo figcaption b { font-family: var(--serif); font-weight: 400; font-size: 19px; color: var(--ink); }
+    @media (prefers-reduced-motion: reduce) { .ball-bounce, .pan, .ball-sway, .zoom, .duo__f, .duo__ring, .duo__head { animation: none; } }
+
+    /* why it's better: four short points */
+    .four { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+    .four li { padding: 24px 22px 24px; border-radius: 6px; background: rgba(246, 240, 227, .05); border: 1px solid var(--night-line); }
+    .four svg { width: 42px; height: 42px; fill: none; stroke: var(--rose); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .four b { display: block; font: 400 23px/1.2 var(--serif); color: var(--on-dark); margin: 16px 0 10px; }
+    .four span { display: block; font-size: 16px; line-height: 1.55; color: var(--on-dark-2); }
+    .four em { font-family: var(--label); font-size: 16px; color: var(--rose); }
+    @media (max-width: 1040px) { .four { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 560px) { .four { grid-template-columns: 1fr; } }
+
+    /* first results */
+    .nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .num { padding: 28px 24px 24px; border-radius: 6px; background: rgba(246, 240, 227, .05); border: 1px solid var(--night-line); }
+    .num b { display: block; font: 380 clamp(46px, 4.6vw, 66px)/1 var(--serif); color: var(--rose); letter-spacing: -0.01em; white-space: nowrap; }
+    .num b small { font-size: .42em; color: var(--on-dark-2); letter-spacing: 0; margin-left: 6px; }
+    .num span { display: block; margin-top: 14px; font-size: 16px; line-height: 1.5; color: var(--on-dark-2); }
+    .fine { max-width: 900px; margin: 22px auto 0; text-align: center; font-size: 14.5px; line-height: 1.55; color: var(--on-dark-3); }
+    .fine a { color: var(--on-dark-2); }
+    .status { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 30px; margin: 40px auto 0; padding: 22px 0 0; border-top: 1px dashed var(--night-line); max-width: 980px; }
+    .status li { display: flex; align-items: center; gap: 10px; font-size: 16px; color: var(--on-dark); }
+    .lamp { width: 14px; height: 14px; border-radius: 50%; flex: none; }
+    .lamp--done { background: #2E9E5B; }
+    .lamp--now { background: #E0A800; box-shadow: 0 0 0 4px rgba(224, 168, 0, .22); }
+    .lamp--next { border: 2px dashed var(--on-dark-2); }
+    @media (max-width: 860px) { .nums { grid-template-columns: 1fr; } .status { justify-content: flex-start; flex-direction: column; } }
+
+    /* two ways to start: AI agents (the MCP waitlist) and robots (talk to us) */
+    .doors__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: start; max-width: 1060px; margin: 0 auto; }
+    .door { scroll-margin-top: calc(var(--header-h) + 16px); }
+    .door__kicker, .door h3, .door > p { padding-left: 12px; }
+    .door__kicker { font: 600 12px/1.2 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--plum); margin: 0 0 10px; }
+    .index-card.door h3 { font-size: clamp(24px, 2.2vw, 30px); line-height: 1.15; margin-bottom: 10px; }
+    .door > p { color: var(--ink-2); margin: 0 0 20px; }
+    .door__open { margin-left: 12px; }
+    .door__form { margin-top: 4px; padding-top: 20px; border-top: 1px dashed var(--paper-dash); }
+    .door__form .btn { margin-left: 12px; }
+    .door__form small { display: block; padding-left: 12px; margin-top: 14px; font-size: 13.5px; color: var(--ink-3); }
+    .door__form .opt { font-style: italic; text-transform: none; letter-spacing: 0; color: var(--ink-3); font-family: var(--sans); }
+    .door .form-thanks__title { font-family: var(--serif); font-weight: 400; font-size: 24px; padding-left: 12px; margin: 0 0 6px; }
+    html:not(.js) .door__open, .door__open[hidden] { display: none; }
+    .team-line { max-width: 800px; margin: 46px auto 0; text-align: center; font-size: 16.5px; line-height: 1.65; color: var(--on-dark-2); }
+    .team-line a { color: var(--rose); }
+    .team-line .ces { display: block; margin-top: 8px; }
+    .bridge { margin: 16vh auto 0; text-align: center; }
+    .bridge p { font: italic 400 23px/1.3 var(--label); color: var(--rose-pale); margin-bottom: 18px; }
+    .bridge .btn { margin: 0 8px 12px; }
+    .bridge__watch { font: italic 400 18px/1.3 var(--label); }
+    @media (max-width: 860px) { .doors__grid { grid-template-columns: 1fr; } }
+
+    /* ---------- the journey: a short text over each part of the visual system ---------- */
+    .journey-page .arrive { min-height: 100vh; padding: 12vh 16px; }
+    .arrive__box { max-width: 620px; padding: 38px 42px 34px; text-align: left; border-radius: 6px; background: rgba(246, 240, 227, .96);
+      box-shadow: 0 1px 0 rgba(59, 42, 30, .08), 0 34px 70px -34px rgba(40, 16, 10, .7); }
+    .arrive__box h2 { font-size: clamp(30px, 3.1vw, 44px); margin-bottom: 14px; color: var(--ink); }
+    .arrive__box p { color: var(--ink-2); font-size: 17.5px; line-height: 1.6; }
+    .arrive__box p + p { margin-top: 12px; }
+    .arrive__box .hint { font: italic 400 16px/1.4 var(--label); color: var(--plum); }
+    .journey-page .cap-row { min-height: 70vh; padding: 12vh 4vw; }
+    .journey-page .cap-row--right > .cap { grid-column: 2; }
+    .journey-page .cap h2 { font-size: clamp(26px, 2.5vw, 34px); }
+    .cap .end-btns { display: flex; flex-wrap: wrap; gap: 12px 14px; margin: 20px 0 14px; }
+    .cap--plum .end-btns .btn--rose { color: var(--ink); }
+    .cap--plum .end-btns .btn--ghost { border-color: var(--rose-pale); color: var(--rose-white); }
+    .cap--plum .cap-small a { color: var(--rose); }
+    @media (max-width: 860px) { .journey-page .cap-row--right > .cap { grid-column: 1; } .journey-page .cap-row { min-height: 0; padding: 10vh 14px; } }
+
+    /* captions over the scene where no page is: at the journey's start, in the fall, along the nerve, in Plate III's pause */
+    .jcap { position: fixed; z-index: 3; right: 4vw; top: 50%; transform: translateY(-50%); width: min(390px, 40vw); padding: 22px 24px 20px; border-radius: 6px;
+      background: rgba(246, 240, 227, .96); color: var(--ink); box-shadow: 0 1px 0 rgba(59, 42, 30, .08), 0 30px 60px -30px rgba(20, 8, 6, .65);
+      opacity: 0; visibility: hidden; pointer-events: none; }
+    .jcap .eyebrow { font-size: 15px; margin-bottom: 8px; }
+    .jcap p { font-size: 16.5px; line-height: 1.55; color: var(--ink-2); }
+    .jcap--start { left: 0; right: 0; top: auto; bottom: calc(2vh + 70px); transform: none; width: auto; padding: 0 16px; background: none; box-shadow: none; text-align: center; color: var(--on-dark); }
+    .jcap--start .eyebrow { justify-content: center; color: var(--rose); font-size: 13px; }
+    .jcap--start h2 { color: var(--on-dark); font-size: clamp(34px, 3.7vw, 56px); margin-bottom: 10px; }
+    .jcap--start p { color: var(--on-dark-2); max-width: 32em; margin: 0 auto; font-size: 18px; }
+    @media (max-width: 720px) {
+      .jcap:not(.jcap--start) { left: 10px; right: 10px; top: auto; bottom: calc(2vh + 104px); transform: none; width: auto; padding: 16px 18px 14px; }   /* above the cue and both switches */
+      .jcap p { font-size: 15.5px; }
+      .jcap--start { bottom: calc(2vh + 64px); }
+    }
+
+    /* the journey's parts, in the header (wide screens): where we are, and what has been seen */
+    .site-nav--journey { display: none; align-items: center; }
+    @media (min-width: 1200px) { html.v6-journey .site-nav--main { display: none; } html.v6-journey .site-nav--journey { display: flex; } }
+    .site-nav--journey a { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+    .site-nav--journey a[data-ch]::before { content: ""; width: 7px; height: 7px; flex: none; border-radius: 50%; border: 1.5px solid var(--rose); opacity: .8; }
+    .site-nav--journey a.is-seen::before { background: rgba(231, 161, 182, .45); }
+    .site-nav--journey a.is-now { color: var(--rose); }
+    .site-nav--journey a.is-now::before { background: var(--rose); opacity: 1; box-shadow: 0 0 0 3px rgba(231, 161, 182, .22); }
+    .site-nav--journey .jnav-back { color: var(--rose); margin-right: 4px; padding-right: 18px; border-right: 1px solid var(--night-line); }
+    /* the skip, top right */
+    .jpills { position: fixed; z-index: 45; right: 16px; top: calc(var(--header-h) + 14px); display: flex; gap: 8px; pointer-events: none; }
+    .jpill { display: none; pointer-events: auto; padding: 8px 16px 9px; border-radius: 99px; border: 1px solid var(--night-frame); background: rgba(10, 17, 29, .84);
+      color: var(--on-dark); font: italic 400 16px/1.2 var(--label); text-decoration: none; white-space: nowrap; }
+    .jpill:hover, .jpill:focus-visible { color: var(--rose); border-color: var(--rose); }
+    html.v6-intro:not(.bare) #jskip, html.v6-replay:not(.bare) #jreplay { display: inline-block; }
+    @media (max-width: 1199px) {
+      html.v6-journey:not(.v6-intro):not(.v6-end):not(.bare) #jnext, html.v6-journey:not(.bare) #jback { display: inline-block; }
+      html.v6-replay #jnext { display: none !important; }
+    }
+    @media (max-width: 420px) { .jpill { font-size: 14.5px; padding: 7px 12px 8px; } }
+
+    /* watching the journey: the switch is there all the way, with a pause beside it */
+    html.v6-journey .dive-bare { opacity: 1 !important; visibility: visible !important; }
+    .watch-play { pointer-events: auto; width: 34px; height: 34px; margin-left: 2px; border-radius: 50%; border: 2px solid var(--on-dark-2); background: none; color: var(--on-dark);
+      font-size: 12px; line-height: 1; cursor: pointer; display: grid; place-items: center; }
+    .watch-play:hover { border-color: var(--rose); color: var(--rose); }
+    .watch-play[hidden] { display: none; }
+    html.bare :is(.jcap, .jpills) { opacity: 0 !important; visibility: hidden !important; }
+
+    /* the header: where you are, the product or the journey */
+    .site-nav a.is-here { color: var(--rose); }
+
+    /* on a phone the cookie question waits for the forest (Anton's rule); now that most visitors stay on the product, it
+       comes once they have scrolled past the first screen */
+    @media (max-width: 720px) { html.v6-past-hero .consent { visibility: visible; } }
   </style>
   <script>document.documentElement.classList.add('js');</script>
   <script src="main.js" defer></script>
@@ -254,14 +474,21 @@
 
   <header class="site-header">
     <div class="wrap">
-      <a class="brand" href="#top" aria-label="sehn.ai, back to top"><img src="assets/brand/eye.svg" width="46" height="27" alt=""><span>sehn.ai</span></a>
-      <nav class="site-nav" aria-label="Sections">
-        <a href="#problem">The problem</a>
-        <a href="#how">How it works</a>
-        <a href="#evidence">Evidence</a>
-        <a href="#science">The science</a>
+      <a class="brand" href="#top" data-jump aria-label="sehn.ai, back to top"><img src="assets/brand/eye.svg" width="46" height="27" alt=""><span>sehn.ai</span></a>
+      <nav class="site-nav site-nav--main" aria-label="Sections">
+        <a href="#problem" data-jump data-nav="product">Product</a>
+        <a href="#dive" data-journey data-nav="journey">How it works</a>
+        <!-- Research goes back in here once Anton has checked the first article (public/research/ is not published yet) -->
       </nav>
-      <a class="btn btn--rose btn--small" href="#contact">Get an API key</a>
+      <nav class="site-nav site-nav--journey" aria-label="How it works, part by part">
+        <a class="jnav-back" href="#problem" data-jump>↑ Product</a>
+        <a href="#dive" data-ch="eye">Eye</a>
+        <a href="#retina" data-ch="retina">Retina</a>
+        <a href="#journey" data-ch="nerve">Optic nerve</a>
+        <a href="#v1" data-ch="cortex">Visual cortex</a>
+        <a href="#learn" data-ch="learn">Learning</a>
+      </nav>
+      <a class="btn btn--rose btn--small" href="#join-agents" data-open="agents">Get MCP access</a>
     </div>
   </header>
 
@@ -275,75 +502,291 @@
     <div class="vignette"></div>
   </div>
 
-  <header class="hero-copy" id="hero-copy">
-    <p class="eyebrow">Visual-spatial perception for AI agents</p>
-    <h1 id="hero-title">Agents want to <em>see</em> like we&nbsp;do.</h1>
-  </header>
   <div class="cue" id="cue" aria-hidden="true"><span>scroll to look inside</span><i></i></div>
-
-  <!-- the dive: scrolling through this flies the camera into the eye -->
-  <div class="track" id="top">
-    <p class="visually-hidden">Scrolling flies the camera into the eye’s pupil and through the dark inside, then down onto the glowing retina, past red vessels and down through its see-through layers of cells, into a canopy of cell bodies. We drop out of the canopy inside the retina: a watercolour forest of strange layered trees made of neurons, on a yellow floor of rods and cones, with light slanting down from above and a red river of blood, where a small eye rows a boat made of a red blood cell.</p>
-  </div>
 
   <main id="main" class="over">
 
-    <!-- Arriving in the forest: the rest of the hero -->
-    <section class="arrive" aria-labelledby="arrive-title">
-      <div class="arrive__inner">
-        <p class="hero__tagline" id="arrive-title">Every AI that sees should <em>see</em> like we do.</p>
-        <p class="hero__sub">Giving AI a sense of shape, distance and how things fit together.</p>
-        <div class="hero__ctas">
-          <a class="btn btn--rose" href="#contact">Get an API key</a>
-          <a class="btn btn--ghost" href="#problem">Try the puzzle ↓</a>
+    <!-- the first screen: the eye (drawn behind), the thesis and three ways on -->
+    <section class="front" id="top" aria-labelledby="hero-title">
+      <header class="hero-copy" id="hero-copy">
+        <p class="eyebrow">Vision software for robots and AI agents</p>
+        <h1 id="hero-title">Machine vision that keeps up with a <em>changing</em> world.</h1>
+        <div class="choices">
+          <a class="btn btn--rose door-btn" href="#join-agents" data-open="agents"><small>For AI agents</small>Get MCP access</a>
+          <a class="btn btn--ghost door-btn" href="#join-robots" data-open="robots"><small>For robots</small>Talk to us</a>
+          <a class="btn btn--ghost door-btn door-btn--eye" href="#dive" data-journey><small>How it works</small>Into the eye</a>
         </div>
-        <p class="hero__pron"><span class="note">sehn = “to see” · say “zane”</span></p>
-      </div>
+        <p class="hero-more"><a href="#dive" data-watch>▷ Watch the journey</a> · pictures only</p>
+      </header>
+      <a class="front-cue" href="#problem" data-jump><span>scroll for the short version</span><i aria-hidden="true"></i></a>
     </section>
 
-    <!-- I. The problem: a caption beside the forest, and the puzzle pinned on the other side -->
-    <section class="cap-row" id="problem" aria-labelledby="problem-title">
-      <div class="cap">
-        <div class="wrap">
+    <!-- the product, on night blue -->
+    <div class="product" id="product">
+
+      <!-- I. The problem -->
+      <section class="slide" id="problem" aria-labelledby="problem-title">
+        <div class="slide__text">
           <p class="eyebrow" data-n="I">The problem</p>
-          <h2 id="problem-title">An LLM doesn’t see an image. It reads a list of patches.</h2>
-          <p>A three-year-old follows the line with their eyes. A vision model cuts the picture into patches first, so a line across many of them is no longer one line, and it has to guess. Try it.</p>
+          <h2 id="problem-title">Robots don’t work in the real world without tons of fine-tuning.</h2>
+          <p>Move a robot to a new place, change the light, let a shadow fall or the camera shake, and vision that worked in the lab starts to fail. Today the fix is more data and more fine-tuning, for every new place. Or a large AI model in a data center, too slow and too costly to watch every frame.</p>
+          <p class="src">In one 2025 study, robot AI models that scored 95% on their benchmark fell below 30% after small changes, such as a slightly different camera angle (<a href="https://arxiv.org/abs/2510.13626">LIBERO-Plus</a>).</p>
         </div>
-      </div>
-      <div class="cap-card">
-          <div class="puzzle-card reveal" id="puzzle-card">
-            <span class="tape" aria-hidden="true"></span>
-            <div class="puzzle" id="puzzle">
-              <svg viewBox="0 0 480 300" role="img" aria-labelledby="puzzle-desc">
-                <title id="puzzle-desc">Three tangled lines start at dots A, B and C on the left and end in boxes 1, 2 and 3 on the right.</title>
-                <g class="tile" style="--dx:-8;--dy:-6;--r:-5"><svg x="0" y="0" width="120" height="100" viewBox="0 0 120 100"><use href="#puz"/></svg><rect class="tile-edge" x="0" y="0" width="120" height="100" rx="3" fill="none" stroke="#3B2A1E" stroke-width="2.5"/></g>
-                <g class="tile" style="--dx:4;--dy:-10;--r:4"><svg x="120" y="0" width="120" height="100" viewBox="120 0 120 100"><use href="#puz"/></svg><rect class="tile-edge" x="120" y="0" width="120" height="100" rx="3" fill="none" stroke="#3B2A1E" stroke-width="2.5"/></g>
-                <g class="tile" style="--dx:-3;--dy:-4;--r:-3"><svg x="240" y="0" width="120" height="100" viewBox="240 0 120 100"><use href="#puz"/></svg><rect class="tile-edge" x="240" y="0" width="120" height="100" rx="3" fill="none" stroke="#3B2A1E" stroke-width="2.5"/></g>
-                <g class="tile" style="--dx:10;--dy:-8;--r:6"><svg x="360" y="0" width="120" height="100" viewBox="360 0 120 100"><use href="#puz"/></svg><rect class="tile-edge" x="360" y="0" width="120" height="100" rx="3" fill="none" stroke="#3B2A1E" stroke-width="2.5"/></g>
-                <g class="tile" style="--dx:-12;--dy:2;--r:4"><svg x="0" y="100" width="120" height="100" viewBox="0 100 120 100"><use href="#puz"/></svg><rect class="tile-edge" x="0" y="100" width="120" height="100" rx="3" fill="none" stroke="#3B2A1E" stroke-width="2.5"/></g>
-                <g class="tile" style="--dx:3;--dy:6;--r:-6"><svg x="120" y="100" width="120" height="100" viewBox="120 100 120 100"><use href="#puz"/></svg><rect class="tile-edge" x="120" y="100" width="120" height="100" rx="3" fill="none" stroke="#3B2A1E" stroke-width="2.5"/></g>
-                <g class="tile" style="--dx:8;--dy:-2;--r:3"><svg x="240" y="100" width="120" height="100" viewBox="240 100 120 100"><use href="#puz"/></svg><rect class="tile-edge" x="240" y="100" width="120" height="100" rx="3" fill="none" stroke="#3B2A1E" stroke-width="2.5"/></g>
-                <g class="tile" style="--dx:14;--dy:4;--r:-4"><svg x="360" y="100" width="120" height="100" viewBox="360 100 120 100"><use href="#puz"/></svg><rect class="tile-edge" x="360" y="100" width="120" height="100" rx="3" fill="none" stroke="#3B2A1E" stroke-width="2.5"/></g>
-                <g class="tile" style="--dx:-6;--dy:10;--r:-3"><svg x="0" y="200" width="120" height="100" viewBox="0 200 120 100"><use href="#puz"/></svg><rect class="tile-edge" x="0" y="200" width="120" height="100" rx="3" fill="none" stroke="#3B2A1E" stroke-width="2.5"/></g>
-                <g class="tile" style="--dx:-2;--dy:12;--r:5"><svg x="120" y="200" width="120" height="100" viewBox="120 200 120 100"><use href="#puz"/></svg><rect class="tile-edge" x="120" y="200" width="120" height="100" rx="3" fill="none" stroke="#3B2A1E" stroke-width="2.5"/></g>
-                <g class="tile" style="--dx:6;--dy:9;--r:-5"><svg x="240" y="200" width="120" height="100" viewBox="240 200 120 100"><use href="#puz"/></svg><rect class="tile-edge" x="240" y="200" width="120" height="100" rx="3" fill="none" stroke="#3B2A1E" stroke-width="2.5"/></g>
-                <g class="tile" style="--dx:12;--dy:12;--r:3"><svg x="360" y="200" width="120" height="100" viewBox="360 200 120 100"><use href="#puz"/></svg><rect class="tile-edge" x="360" y="200" width="120" height="100" rx="3" fill="none" stroke="#3B2A1E" stroke-width="2.5"/></g>
-                <path class="trace" id="trace-a" d="M62,60 C150,60 130,250 220,205 S290,45 330,110 S350,240 404,240"/>
+        <div class="same reveal">
+          <div class="same__grid">
+            <figure>
+              <svg viewBox="0 0 160 110" role="img" aria-label="A rose ball bouncing in bright light">
+                <defs>
+                  <radialGradient id="ball-lit" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#FFE3EC"/><stop offset=".45" stop-color="#E7A1B6"/><stop offset="1" stop-color="#8E2F55"/></radialGradient>
+                  <radialGradient id="ball-dim" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#6B4250"/><stop offset=".5" stop-color="#4A2433"/><stop offset="1" stop-color="#22101A"/></radialGradient>
+                  <linearGradient id="streak" x1="0" x2="1"><stop offset="0" stop-color="#E7A1B6" stop-opacity="0"/><stop offset=".7" stop-color="#C96B8C" stop-opacity=".75"/><stop offset="1" stop-color="#8E2F55"/></linearGradient>
+                  <filter id="blur-x" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="5 1.2"/></filter>
+                  <pattern id="trunks" width="40" height="110" patternUnits="userSpaceOnUse"><rect width="40" height="110" fill="#E9DCC0"/><rect x="6" width="9" height="110" fill="#B9A27C"/><rect x="27" width="4" height="110" fill="#CDB892"/></pattern>
+                </defs>
+                <rect width="160" height="110" fill="#FBF2DD"/>
+                <path d="M0,92 H160" stroke="#BFA77F" stroke-width="2"/>
+                <g class="ball-bounce"><circle cx="80" cy="74" r="16" fill="url(#ball-lit)"/></g>
               </svg>
-              <span class="pz-label" style="left:10%;top:20%">A</span>
-              <span class="pz-label" style="left:10%;top:50%">B</span>
-              <span class="pz-label" style="left:10%;top:80%">C</span>
-              <button class="pz-box" type="button" data-box="1" style="left:89.6%;top:20%" aria-label="Box 1">1</button>
-              <button class="pz-box" type="button" data-box="2" style="left:89.6%;top:50%" aria-label="Box 2">2</button>
-              <button class="pz-box" type="button" data-box="3" style="left:89.6%;top:80%" aria-label="Box 3">3</button>
-            </div>
-            <p class="patch-caption">Roughly what the model gets: separate patches</p>
-            <div class="puzzle-bar">
-              <p class="puzzle-q">Which box does line <strong>A</strong> end in?</p>
-              <button class="switch" type="button" id="patch-switch" aria-pressed="false"><span class="switch__track" aria-hidden="true"></span>See it like a model</button>
-            </div>
-            <p class="puzzle-feedback" id="puzzle-feedback" aria-live="polite">Tap the box where line A ends.</p>
+              <figcaption>In the light</figcaption>
+            </figure>
+            <figure>
+              <svg viewBox="0 0 160 110" role="img" aria-label="The same ball, much darker, in deep shade">
+                <rect width="160" height="110" fill="#1E1A1C"/>
+                <path d="M0,92 H160" stroke="#3A3236" stroke-width="2"/>
+                <g class="ball-bounce"><circle cx="80" cy="74" r="16" fill="url(#ball-dim)" stroke="rgba(255,255,255,.08)"/></g>
+              </svg>
+              <figcaption>In the shade</figcaption>
+            </figure>
+            <figure>
+              <svg viewBox="0 0 160 110" role="img" aria-label="The same ball while the camera pans, the trees behind it sliding past">
+                <rect width="160" height="110" fill="#E9DCC0"/>
+                <g class="pan"><rect x="0" width="240" height="110" fill="url(#trunks)"/></g>
+                <path d="M0,92 H160" stroke="#8E7A5A" stroke-width="2"/>
+                <g class="ball-sway"><circle cx="80" cy="74" r="16" fill="url(#ball-lit)"/></g>
+              </svg>
+              <figcaption>The camera moves</figcaption>
+            </figure>
+            <figure>
+              <svg viewBox="0 0 160 110" role="img" aria-label="The same ball, so fast it is only a blur">
+                <rect width="160" height="110" fill="#FBF2DD"/>
+                <path d="M0,92 H160" stroke="#BFA77F" stroke-width="2"/>
+                <g class="zoom"><g filter="url(#blur-x)"><ellipse cx="66" cy="62" rx="42" ry="14" fill="url(#streak)"/><circle cx="98" cy="62" r="15" fill="#B4506F" opacity=".85"/></g></g>
+              </svg>
+              <figcaption>Too fast: a blur</figcaption>
+            </figure>
           </div>
+          <p class="same__line">Same ball, four times. Sehn is built to see one ball.</p>
+          <small>Illustration of the goal, not Sehn output.</small>
+        </div>
+      </section>
+
+      <!-- II. What Sehn is -->
+      <section class="slide slide--flip" id="what" aria-labelledby="what-title">
+        <div class="slide__text">
+          <p class="eyebrow" data-n="II">What Sehn is</p>
+          <h2 id="what-title">A live vision system that works with your AI.</h2>
+          <p>Sehn turns what a camera sees into what a machine needs to know: the boundaries and surfaces in front of it, and what is moving. It works the way eyes and brains do, layer by layer.</p>
+          <p>It works with large language models, not instead of them. They do the thinking. Sehn does the seeing.</p>
+          <a class="more" href="#dive" data-journey>How it works, inside the eye →</a>
+        </div>
+        <figure class="duo reveal">
+                <svg class="duo__svg" viewBox="0 0 520 190" role="img" aria-labelledby="duo-t">
+                <title id="duo-t">Two rows over time. Sehn, top: a dot for every frame. A language model, bottom: three rings, now and then.</title>
+                <text class="duo__k" x="14" y="58">Sehn</text><text class="duo__s" x="14" y="80">sees</text>
+                <text class="duo__k" x="14" y="134">Language model</text><text class="duo__s" x="14" y="156">thinks</text>
+                <path class="duo__axis" d="M186 104 H510"/>
+                <circle class="duo__f" style="--i:0.000" cx="196.0" cy="66" r="5"/>
+                <circle class="duo__f" style="--i:0.048" cx="210.5" cy="66" r="5"/>
+                <circle class="duo__f" style="--i:0.095" cx="225.0" cy="66" r="5"/>
+                <circle class="duo__f" style="--i:0.143" cx="239.4" cy="66" r="5"/>
+                <circle class="duo__f" style="--i:0.190" cx="253.9" cy="66" r="5"/>
+                <circle class="duo__f" style="--i:0.238" cx="268.4" cy="66" r="5"/>
+                <circle class="duo__f" style="--i:0.286" cx="282.9" cy="66" r="5"/>
+                <circle class="duo__f" style="--i:0.333" cx="297.3" cy="66" r="5"/>
+                <circle class="duo__f" style="--i:0.381" cx="311.8" cy="66" r="5"/>
+                <circle class="duo__f" style="--i:0.429" cx="326.3" cy="66" r="5"/>
+                <circle class="duo__f" style="--i:0.476" cx="340.8" cy="66" r="5"/>
+                <circle class="duo__f" style="--i:0.524" cx="355.2" cy="66" r="5"/>
+                <circle class="duo__f" style="--i:0.571" cx="369.7" cy="66" r="5"/>
+                <circle class="duo__f" style="--i:0.619" cx="384.2" cy="66" r="5"/>
+                <circle class="duo__f" style="--i:0.667" cx="398.7" cy="66" r="5"/>
+                <circle class="duo__f" style="--i:0.714" cx="413.1" cy="66" r="5"/>
+                <circle class="duo__f" style="--i:0.762" cx="427.6" cy="66" r="5"/>
+                <circle class="duo__f" style="--i:0.810" cx="442.1" cy="66" r="5"/>
+                <circle class="duo__f" style="--i:0.857" cx="456.6" cy="66" r="5"/>
+                <circle class="duo__f" style="--i:0.905" cx="471.0" cy="66" r="5"/>
+                <circle class="duo__f" style="--i:0.952" cx="485.5" cy="66" r="5"/>
+                <circle class="duo__f" style="--i:1.000" cx="500.0" cy="66" r="5"/>
+                <g class="duo__t" style="--i:0.095"><circle class="duo__ring" cx="225.0" cy="142" r="10"/><circle cx="225.0" cy="142" r="10"/></g>
+                <g class="duo__t" style="--i:0.524"><circle class="duo__ring" cx="355.2" cy="142" r="10"/><circle cx="355.2" cy="142" r="10"/></g>
+                <g class="duo__t" style="--i:0.905"><circle class="duo__ring" cx="471.0" cy="142" r="10"/><circle cx="471.0" cy="142" r="10"/></g>
+                <g class="duo__head"><path d="M196 40 V170" /></g>
+                </svg>
+          <figcaption><b>Sehn sees, all the time.</b> The language model thinks, when there is something to think about.</figcaption>
+          <small>Illustration</small>
+        </figure>
+      </section>
+
+      <!-- III. Why it's better -->
+      <section class="slide slide--wide" id="better" aria-labelledby="better-title">
+        <div class="slide__head">
+          <p class="eyebrow" data-n="III">Why it’s better</p>
+          <h2 id="better-title">Faster, cheaper, and steady when the world changes.</h2>
+        </div>
+        <ul class="four">
+          <li class="reveal">
+            <svg viewBox="0 0 42 42" aria-hidden="true"><path d="M8 21 Q22 8 36 21 Q22 34 8 21Z"/><circle cx="22" cy="21" r="5"/><path d="M2 14h4M1 21h3M2 28h4"/></svg>
+            <b>Live, on the machine</b>
+            <span>Built to see on the robot itself, so it can react while things move. No round trip to a data center.</span>
+          </li>
+          <li class="reveal d1">
+            <svg viewBox="0 0 42 42" aria-hidden="true"><rect x="12" y="12" width="18" height="18" rx="3"/><path d="M17 6v6M25 6v6M17 30v6M25 30v6M6 17h6M6 25h6M30 17h6M30 25h6"/></svg>
+            <b>A fraction of the cost</b>
+            <span>Small and efficient. In our first tests, a small language model with Sehn beat a large one on its own.</span>
+          </li>
+          <li class="reveal d2">
+            <svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="8"/><path d="M21 13a8 8 0 0 1 0 16Z" fill="currentColor" stroke="none" style="fill:var(--rose)"/><path d="M21 3v4M21 35v4M3 21h4M35 21h4M8.3 8.3l2.8 2.8M30.9 30.9l2.8 2.8M8.3 33.7l2.8-2.8M30.9 11.1l2.8-2.8"/></svg>
+            <b>Steady when things change</b>
+            <span>Light and shadow, a new place, a moving camera, dirt on the lens: it is built to keep seeing the same thing.</span>
+          </li>
+          <li class="reveal d3">
+            <svg viewBox="0 0 42 42" aria-hidden="true"><path d="M33 14a13 13 0 1 0 2 10"/><path d="M34 5v9h-9"/><path d="M21 16v10M16 21h10"/></svg>
+            <b>Learns on the job</b>
+            <span>New things, without forgetting old ones, and without retraining. <em>Still in research.</em></span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- IV. First results -->
+      <section class="slide slide--wide" id="results" aria-labelledby="results-title">
+        <div class="slide__head">
+          <p class="eyebrow" data-n="IV">First results</p>
+          <h2 id="results-title">First evidence, on still images.</h2>
+        </div>
+        <div class="nums">
+          <p class="num reveal"><b>93%<small>vs 74%</small></b><span>Mazes it had never seen, in a pre-registered test: a small AI model with Sehn, against a large one on its own.</span></p>
+          <p class="num reveal d1"><b>1/35</b><span>of the cost, in that same test.</span></p>
+          <p class="num reveal d2"><b>87%<small>vs 34%</small></b><span>200 new mazes: the same small model, with Sehn and without.</span></p>
+        </div>
+        <p class="fine">Our own test sets: Claude Haiku 5.5 with Sehn’s tools, against GPT-6 Astra on its own (on the 27 of 30 mazes both answered). On tangled lines, the large model alone still did better, 100% to 90%.</p>
+        <ul class="status" aria-label="Where we are">
+          <li><i class="lamp lamp--done" aria-hidden="true"></i>Done: still images</li>
+          <li><i class="lamp lamp--now" aria-hidden="true"></i>Now: motion, on real, noisy video</li>
+          <li><i class="lamp lamp--next" aria-hidden="true"></i>Next: learning while it works</li>
+          <li><i class="lamp lamp--next" aria-hidden="true"></i>Early 2027: a first MCP preview</li>
+        </ul>
+      </section>
+
+      <!-- V. Two ways to start: AI agents (the MCP waitlist) and robots (talk to us). Both go to HubSpot; its notification
+           email for the form "sehn.ai API key request" goes to whoever is set in HubSpot, so they can write to each one. -->
+      <section class="slide slide--wide" id="start" aria-labelledby="start-title">
+        <div class="slide__head">
+          <p class="eyebrow" data-n="V">Get started</p>
+          <h2 id="start-title">Two ways to start.</h2>
+        </div>
+        <div class="doors__grid">
+          <article class="index-card door" id="join-agents" aria-labelledby="agents-title">
+            <span class="tape" aria-hidden="true"></span>
+            <p class="door__kicker">For AI agents</p>
+            <h3 id="agents-title">Give your agent eyes for a changing world.</h3>
+            <p>Sehn is coming as an MCP server your agent can call. A first preview is planned for early 2027. Join the waitlist, and you’ll get an API key as soon as it opens.</p>
+            <button class="btn btn--rose door__open" type="button" aria-expanded="false" aria-controls="waitlist-form">Join the MCP waitlist</button>
+            <form class="door__form" id="waitlist-form" novalidate>
+              <div class="field-row">
+                <label class="field"><span>First name <i aria-hidden="true">*</i></span><input type="text" name="firstname" autocomplete="given-name" required></label>
+                <label class="field"><span>Last name <i aria-hidden="true">*</i></span><input type="text" name="lastname" autocomplete="family-name" required></label>
+              </div>
+              <label class="field"><span>Email <i aria-hidden="true">*</i></span><input type="email" name="email" autocomplete="email" inputmode="email" required></label>
+              <label class="field"><span>What should your agent see? <em class="opt">optional</em></span><textarea name="see" rows="2" placeholder="e.g. follow parts on a moving belt in our videos"></textarea></label>
+              <label class="hp" aria-hidden="true">Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+              <button class="btn btn--rose" type="submit">Put me on the waitlist →</button>
+              <p class="form-status" role="status" aria-live="polite"></p>
+              <small><i aria-hidden="true">*</i> required. We use your email only for the waitlist and to ask what you need (<a href="imprint.html#requests">privacy</a>).</small>
+            </form>
+          </article>
+
+          <article class="index-card door" id="join-robots" aria-labelledby="robots-title">
+            <span class="tape" aria-hidden="true"></span>
+            <p class="door__kicker">For robots</p>
+            <h3 id="robots-title">Try Sehn on your robots.</h3>
+            <p>We’re starting with research labs and R&amp;D teams who want to try Sehn on their robots. Running robots somewhere else? Tell us where their vision fails.</p>
+            <button class="btn btn--plum door__open" type="button" aria-expanded="false" aria-controls="talk-form">Talk to us</button>
+            <form class="door__form" id="talk-form" novalidate>
+              <div class="field-row">
+                <label class="field"><span>First name <i aria-hidden="true">*</i></span><input type="text" name="firstname" autocomplete="given-name" required></label>
+                <label class="field"><span>Last name <i aria-hidden="true">*</i></span><input type="text" name="lastname" autocomplete="family-name" required></label>
+              </div>
+              <label class="field"><span>Email <i aria-hidden="true">*</i></span><input type="email" name="email" autocomplete="email" inputmode="email" required></label>
+              <div class="field-row">
+                <label class="field"><span>Company or lab</span><input type="text" name="company" autocomplete="organization"></label>
+                <label class="field"><span>Your role</span><input type="text" name="jobtitle" autocomplete="organization-title" placeholder="e.g. robotics engineer"></label>
+              </div>
+              <label class="field"><span>What should your robots see better? <i aria-hidden="true">*</i></span><textarea name="see" rows="3" placeholder="e.g. keep track of parts when the light changes" required></textarea></label>
+              <label class="hp" aria-hidden="true">Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+              <button class="btn btn--plum" type="submit">Send →</button>
+              <p class="form-status" role="status" aria-live="polite"></p>
+              <small><i aria-hidden="true">*</i> required. We use your details only to reply to you (<a href="imprint.html#requests">privacy</a>).</small>
+            </form>
+          </article>
+        </div>
+        <p class="team-line">Sehn is made by Anton Vattay (research) and Dr. Diana Schaffer, at Mindsprings. sehn means “to see” in Austrian German; say “zane”.<br>
+          <a href="team/">Meet us</a> · <a href="mailto:anton@mindsprings.ai">anton@mindsprings.ai</a> · <a href="mailto:diana@mindsprings.ai">diana@mindsprings.ai</a>
+          <!-- take this line off after 9 January 2027 -->
+          <span class="ces">Meet us at CES 2027 in Las Vegas, 6–9 January. Write to us to find a time.</span></p>
+
+        <!-- the way into the journey, as the night falls away and the eye comes back -->
+        <div class="bridge">
+          <p>Curious how it works?</p>
+          <a class="btn btn--ghost door-btn door-btn--eye" href="#dive" data-journey><small>How it works</small>Into the eye ↓</a>
+          <br><a class="bridge__watch" href="#dive" data-watch>▷ Watch the journey</a>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- the journey (How it works): scrolling through this flies the camera into the eye -->
+  <div class="track" id="dive">
+    <p class="visually-hidden">Scrolling flies the camera into the eye’s pupil and through the dark inside, then down onto the glowing retina, past red vessels and down through its see-through layers of cells, into a canopy of cell bodies. We drop out of the canopy inside the retina: a watercolour forest of strange layered trees made of neurons, on a yellow floor of rods and cones, with light slanting down from above and a red river of blood, where a small eye rows a boat made of a red blood cell.</p>
+  </div>
+
+  <!-- the journey's captions, over the scene where no page is -->
+  <aside class="jcap jcap--start" id="jcap-start" aria-labelledby="jcap-start-t">
+    <p class="eyebrow">How it works</p>
+    <h2 id="jcap-start-t">Into the eye.</h2>
+    <p>Sehn is modelled on how we see. Scroll on, and we’ll show you each part, from the eye to the brain.</p>
+  </aside>
+  <aside class="jcap" id="jcap-retina" aria-label="The retina">
+    <p class="eyebrow">1 · The retina</p>
+    <p>Light lands on the back of the eye, on a sheet of cells thinner than a credit card. It passes down through every layer to the rods and cones. On the way back up, the picture is taken apart.</p>
+  </aside>
+  <aside class="jcap" id="jcap-nerve" aria-label="The optic nerve">
+    <p class="eyebrow">2 · The optic nerve</p>
+    <p>About a million fibres carry the picture to the back of the brain.</p>
+  </aside>
+  <aside class="jcap" id="jcap-plate3" aria-label="What you are seeing">
+    <p class="eyebrow">What you’re seeing</p>
+    <p>What the eye brings rises up the trees. A first expectation comes down, doesn’t fit, and is dropped. The second fits: the two ring together, and only then is anything learned.</p>
+  </aside>
+
+  <!-- the skip, and (narrower screens) the way on and back -->
+  <div class="jpills">
+    <a class="jpill" id="jskip" href="#retina" data-ch="retina">Skip the intro ↓</a>
+    <a class="jpill" id="jreplay" href="#dive" data-ch="eye">Replay the intro ↺</a>
+    <a class="jpill" id="jnext" href="#" data-next>Next ↓</a>
+    <a class="jpill" id="jback" href="#problem" data-jump>↑ Product</a>
+  </div>
+
+  <div class="over journey-page" id="journey-page">
+
+    <!-- arriving in the forest -->
+    <section class="arrive" id="retina" aria-labelledby="retina-title">
+      <div class="arrive__box">
+        <p class="eyebrow">1 · The retina</p>
+        <h2 id="retina-title">A forest of cells.</h2>
+        <p>This is the retina from the inside, drawn after Santiago Ramón y Cajal. Before the brain sees anything, these layers find boundaries, notice what changes, and help keep the world steady while the eye moves.</p>
+        <p>Sehn’s first layers are modelled on them. We are testing them now on noisy, real video.</p>
+        <p class="hint">The names of the cells are in the explanation of the plate, below.</p>
       </div>
     </section>
 
@@ -366,141 +809,68 @@
       </dl>
     </details>
 
-    <!-- the way on: past the river, out through the blind spot, along the optic nerve, across the chiasm, up through the LGN, into the cortex -->
+    <!-- the way on: past the river, up into the dark of the roof, along the optic nerve in a blur, into the cortex -->
     <div class="journey" id="journey">
-      <p class="visually-hidden">Scrolling on, the camera rises out of the forest's roof and over the retina, where every nerve fibre, drawn in rose, flows to the blind spot, a pale lake, and drops into it. Alongside the optic nerve, a cable of fibres beaded with white myelin; then the chiasm from above, where the other eye's nerve comes in, in teal, and half the fibres cross. Up through the lateral geniculate nucleus, six bent layers striped by eye, with the optic radiation fanning upwards into white, and out of the white into the visual cortex: a birch wood in snow.</p>
+      <p class="visually-hidden">Scrolling on, the camera rises into the dark of the forest's roof and rushes alongside the optic nerve, a cable of fibres beaded with white myelin, carrying the retina's picture to the brain. The fibres fan out into white, and out of the white rises the visual cortex: a birch wood in snow.</p>
     </div>
 
-    <!-- II. How it works, over V1 -->
-    <section class="cap-row cap-row--right" id="how" data-u="0.31" data-at="0.85" aria-labelledby="how-title">
+    <!-- 3. The visual cortex, over V1 -->
+    <section class="cap-row cap-row--right" id="v1" data-u="0.31" data-at="0.85" aria-labelledby="v1-title">
       <div class="cap">
         <div class="wrap">
-          <p class="eyebrow" data-n="II">How it works</p>
-          <h2 id="how-title">One sentence, and your agent can see.</h2>
-          <p>sehn.ai is an MCP service. Bring the agent you already use, tell it to “use the tools at sehn.ai”, and it answers questions about shape, position and connection that it couldn’t before.</p>
+          <p class="eyebrow">3 · The visual cortex</p>
+          <h2 id="v1-title">Boundaries, whatever the light.</h2>
+          <p>At the back of the brain, the picture is put together again, area by area. The first area, V1, finds boundaries and which way they run, in sunlight and in shadow alike.</p>
         </div>
       </div>
-      <div class="cap-card">
-          <div class="chat-wrap reveal d2">
-            <p class="note" aria-hidden="true">flip the switch<svg viewBox="0 0 46 30" style="transform:rotate(60deg)"><use href="#arrow"/></svg></p>
-            <div class="chat" id="chat">
-              <div class="chat__bar" aria-hidden="true"><i></i><i></i><i></i><span>your agent</span></div>
-              <div class="chat__tabs" role="tablist" aria-label="Example questions">
-                <button class="chat__tab" role="tab" type="button" aria-selected="true" data-demo="trace">Trace a line</button>
-                <button class="chat__tab" role="tab" type="button" aria-selected="false" data-demo="front">What’s in front?</button>
-                <button class="chat__tab" role="tab" type="button" aria-selected="false" data-demo="pipe">Follow a pipe</button>
-              </div>
-              <div class="chat__body" id="chat-body" aria-live="polite"></div>
-              <div class="chat__foot">
-                <button class="switch" type="button" id="tools-switch" aria-pressed="false"><span class="switch__track" aria-hidden="true"></span>sehn.ai tools</button>
-                <small>Illustrative examples</small>
-              </div>
-            </div>
-          </div>
-      </div>
-      <!-- pictures the user "sends" in the chat demo -->
-      <template id="thumb-trace"><svg viewBox="0 0 480 300" aria-hidden="true"><use href="#puz"/></svg></template>
-      <template id="thumb-front"><svg viewBox="0 0 220 124" aria-hidden="true"><path d="M8,6 Q110,4 212,7 Q214,62 212,118 Q110,120 8,118 Q6,62 8,6 Z" fill="#FFFDF7" stroke="#3B2A1E" stroke-width="2"/><rect x="22" y="30" width="62" height="8" rx="4" fill="#3B2A1E" opacity=".75"/><rect x="22" y="46" width="176" height="24" rx="5" fill="#F3E3C6" stroke="#3B2A1E" stroke-width="2"/><rect x="48" y="20" width="74" height="26" rx="9" fill="#8E2F55" stroke="#3B2A1E" stroke-width="2"/><rect x="22" y="82" width="46" height="8" rx="4" fill="#3B2A1E" opacity=".75"/><rect x="22" y="96" width="176" height="14" rx="5" fill="#F3E3C6" stroke="#3B2A1E" stroke-width="2"/></svg></template>
-      <template id="thumb-pipe"><svg viewBox="0 0 220 124" aria-hidden="true"><path d="M8,6 Q110,4 212,7 Q214,62 212,118 Q110,120 8,118 Q6,62 8,6 Z" fill="#F3E3C6" stroke="#3B2A1E" stroke-width="2"/><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M22,24 L140,24 Q152,24 152,36 L152,106" stroke="#3B2A1E" stroke-width="4"/><path d="M22,100 L58,100 Q70,100 70,88 L70,50 Q70,42 78,42 L170,42 Q178,42 178,50 L178,62 L184,62" stroke="#F3E3C6" stroke-width="11"/><path d="M22,100 L58,100 Q70,100 70,88 L70,50 Q70,42 78,42 L170,42 Q178,42 178,50 L178,62 L184,62" stroke="#3B2A1E" stroke-width="4"/><path d="M22,62 L98,62 Q110,62 110,74 L110,106" stroke="#F3E3C6" stroke-width="11"/><path d="M22,62 L98,62 Q110,62 110,74 L110,106" stroke="#3B2A1E" stroke-width="4"/></g><g fill="#F7DDE5" stroke="#3B2A1E" stroke-width="2"><circle cx="20" cy="24" r="6"/><circle cx="20" cy="62" r="6"/><circle cx="20" cy="100" r="6"/></g><path d="M184,52 L206,72 L206,52 L184,72 Z" fill="#E9C9A0" stroke="#3B2A1E" stroke-width="2" stroke-linejoin="round"/></svg></template>
     </section>
 
-    <!-- III. First evidence, over V2's old wood -->
-    <section class="cap-row" id="evidence" data-u="0.5" data-at="0.4" aria-labelledby="evidence-title">
+    <!-- over V2 -->
+    <section class="cap-row" id="v2" data-u="0.5" data-at="0.4" aria-labelledby="v2-title">
       <div class="cap" data-kz>
         <div class="wrap">
-          <p class="eyebrow" data-n="III">First evidence</p>
-          <h2 id="evidence-title">Agents trace paths they couldn’t before.</h2>
-          <p>200 new mazes, none of them used to build or tune the tools; the analysis written down before the run.</p>
-          <p class="honest"><b>Held up on its first real test</b>79% even on maze styles we never built on. Weaker on unusual rendering styles. One task family so far.</p>
+          <p class="eyebrow">V2 and V4</p>
+          <h2 id="v2-title">Completing what’s hidden.</h2>
+          <p>In V2, long fibres complete the boundaries between things, even across gaps. That’s why you see a whole cup behind a hand, and why a square just formed around this text, though nobody drew its sides. In V4, colour and surface fill in, and things stand out from their background.</p>
+          <p>Sehn reads a scene the same way: as boundaries and surfaces, not pixels. That’s what should let it keep seeing the same thing when the light or the view changes.</p>
         </div>
-      </div>
-      <div class="cap-card cap-card--chart">
-        <h3 class="chart-title reveal" id="chart-title">Claude Haiku 5.5 on 200 new mazes our tools never saw</h3>
-        <ul class="chart reveal" aria-labelledby="chart-title">
-          <li class="chart__row">
-            <span class="chart__label">Answers directly</span>
-            <span class="chart__track" aria-hidden="true"><span class="chart__bar w32"></span></span>
-            <span class="chart__value"><strong>63/200</strong> · 32%</span>
-          </li>
-          <li class="chart__row">
-            <span class="chart__label">Agent, can zoom in</span>
-            <span class="chart__track" aria-hidden="true"><span class="chart__bar w34"></span></span>
-            <span class="chart__value"><strong>67/200</strong> · 34%</span>
-          </li>
-          <li class="chart__row chart__row--ours">
-            <span class="chart__label">Agent + sehn.ai tools</span>
-            <span class="chart__track" aria-hidden="true"><span class="chart__bar chart__bar--ours w87"></span></span>
-            <span class="chart__value"><strong>173/200</strong> · 87%</span>
-          </li>
-        </ul>
-        <p class="chart-note reveal">Guessing scores 30%.</p>
       </div>
     </section>
 
-    <!-- IV. The science, over V4: Adaptive Resonance Theory -->
-    <section class="cap-row cap-row--right" id="science" data-u="0.66" data-at="0.45" aria-labelledby="science-title">
+    <!-- 4. Learning, over V4 -->
+    <section class="cap-row cap-row--right" id="learn" data-u="0.66" data-at="0.45" aria-labelledby="learn-title">
       <div class="cap" data-kz>
         <div class="wrap">
-          <p class="eyebrow" data-n="IV">The science</p>
-          <h2 id="science-title">Built on adaptive resonance.</h2>
-          <p>In Stephen Grossberg’s Adaptive Resonance Theory, seeing is a loop, not a pipeline. What the eye brings in is matched against what the brain expects. Where the two agree, the circuit resonates, and only then does it learn. So it can learn something new without forgetting what it knew, and it can tell when something doesn’t fit.</p>
-          <p>sehn is inspired by ART (Adaptive Resonance Theory) and builds on its principles and models.</p>
+          <p class="eyebrow">4 · Learning</p>
+          <h2 id="learn-title">Seeing what you expect, learning what’s new.</h2>
+          <p>Further up, what the eye brings is checked against what the brain expects. That’s how you spot a car you’re expecting, even in fog. Only when the two match does the brain learn: a gate opens, the new part is learned, the gate closes. So we learn new things without forgetting the old ones.</p>
+          <p>Sehn is being built to learn like this, while it works. This part is still in research.</p>
         </div>
       </div>
     </section>
 
-    <!-- a pause: Plate III, adaptive resonance, plays out in the wood -->
+    <!-- a pause: Plate III, expectation meeting what comes in, plays out in the wood -->
     <div class="breath" id="resonance" data-u="0.72" data-at="0.3">
       <p class="visually-hidden">Plate III, after Stephen Grossberg: adaptive resonance, in the golden wood of V4. Light rises up the trunks of some birches, what the eye brings. A first expectation comes down from above onto other trees: it does not match, and with a flash it is reset. A second comes down: where it meets the rising light, those trees ring together, glowing in time, while the tree that was lit but not expected is quieted. Only then do the threads of expectation turn solid gold: learned.</p>
     </div>
 
-    <!-- V. Early access, at rest by the capillary -->
-    <section class="cap-row" id="contact" data-u="0.9" data-at="0.4" aria-labelledby="contact-title">
+    <!-- the end, at rest by the capillary -->
+    <section class="cap-row" id="end" data-u="0.9" data-at="0.4" aria-labelledby="end-title">
       <div class="cap cap--plum" data-kz>
         <div class="wrap">
-          <p class="eyebrow" data-n="V">Early access</p>
-          <h2 id="contact-title">Every AI that sees should see like we do.</h2>
-          <p>Tell us what your agent should see, and we’ll send you an API key to try it.</p>
-          <p class="cap-small">For robots finding their way, engineering drawings, image and video generation, live avatars and live video.</p>
-          <p class="cap-small">sehn means “to see” in Austrian German. We are Anton Vattay (research) and Dr. Diana Schaffer, at Mindsprings: <a href="mailto:anton@mindsprings.ai">anton@mindsprings.ai</a> · <a href="mailto:diana@mindsprings.ai">diana@mindsprings.ai</a></p>
+          <p class="eyebrow">The end of the journey</p>
+          <h2 id="end-title">From light to learning.</h2>
+          <p>That’s what Sehn is modelled on: an eye and a brain that keep up with a changing world. Want to try it?</p>
+          <div class="end-btns">
+            <a class="btn btn--rose door-btn" href="#join-agents" data-open="agents"><small>For AI agents</small>Get MCP access</a>
+            <a class="btn btn--ghost door-btn" href="#join-robots" data-open="robots"><small>For robots</small>Talk to us</a>
+          </div>
+          <p class="cap-small"><a href="#problem" data-jump>↑ Back to the product</a></p>
         </div>
-      </div>
-      <div class="cap-card">
-        <form class="index-card reveal d2" id="key-form" novalidate>
-          <span class="tape" aria-hidden="true"></span>
-          <h3>Ask for an API key</h3>
-          <div class="field-row">
-            <label class="field"><span>First name <i aria-hidden="true">*</i></span><input type="text" name="firstname" autocomplete="given-name" required></label>
-            <label class="field"><span>Last name <i aria-hidden="true">*</i></span><input type="text" name="lastname" autocomplete="family-name" required></label>
-          </div>
-          <label class="field"><span>Email <i aria-hidden="true">*</i></span><input type="email" name="email" autocomplete="email" inputmode="email" required></label>
-          <div class="field-row">
-            <label class="field"><span>Company or project</span><input type="text" name="company" autocomplete="organization"></label>
-            <label class="field"><span>Your role</span><input type="text" name="jobtitle" autocomplete="organization-title" placeholder="e.g. ML engineer"></label>
-          </div>
-          <label class="field"><span>Which agent do you use?</span>
-            <select name="agent">
-              <option value="">Choose one</option>
-              <option>Claude</option><option>GPT</option><option>Gemini</option><option>Our own agent</option><option>Not sure yet</option>
-            </select>
-          </label>
-          <label class="field"><span>What should your agent see? <i aria-hidden="true">*</i></span><textarea name="see" id="f-see" rows="3" placeholder="e.g. follow the wires in our schematics" required></textarea></label>
-          <div class="ideas" aria-label="Ideas">
-            <button class="idea" type="button">Follow wires in our drawings</button>
-            <button class="idea" type="button">Find a free path for our robot</button>
-            <button class="idea" type="button">Know when a hand covers a face</button>
-            <button class="idea" type="button">Catch impossible geometry</button>
-          </div>
-          <label class="check"><input type="checkbox" name="news"><span>Keep me posted: occasional news about sehn.ai and Mindsprings. Unsubscribe any time.</span></label>
-          <label class="hp" aria-hidden="true">Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
-          <button class="btn btn--plum" type="submit">Send request →</button>
-          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
-          <small><i aria-hidden="true">*</i> required. We use your details only to reply and set up your access (<a href="imprint.html#requests">privacy</a>).</small>
-        </form>
       </div>
     </section>
 
-  </main>
+  </div>
 
   <div class="site-footer-wrap">
   <footer class="section section--dark footer">
@@ -556,8 +926,9 @@
       <span class="visually-hidden" id="flat-note">Each layer of the scene is flat; the depth you see comes only from how they move against each other. Flattened, they all move alike.</span>
     </div>
     <div class="dive-bare" id="dive-bare">
-      <button class="switch" type="button" id="bare" aria-pressed="false" aria-describedby="bare-note"><span class="switch__track" aria-hidden="true"></span>Just the forest</button>
-      <span class="visually-hidden" id="bare-note">Hides the page, so only the painting of the retina is left. Scrolling still moves through it; Escape brings the page back.</span>
+      <button class="switch" type="button" id="bare" aria-pressed="false" aria-describedby="bare-note"><span class="switch__track" aria-hidden="true"></span>Watch the journey</button>
+      <button class="watch-play" type="button" id="watch-play" aria-label="Pause" hidden>❚❚</button>
+      <span class="visually-hidden" id="bare-note">Hides the text, and the journey plays by itself, from the eye to the brain. Scroll to take over; Escape brings the text back.</span>
     </div>
   </div>
 </body>
