@@ -4,7 +4,7 @@
 // The story: the eye; through the pupil into the dark of the vitreous; a fall straight down onto the
 // retina, its layers seen from above, into the roof of the forest; a cut hidden in the dark of that roof;
 // and we come out inside the retina, looking along it, among its cells. Then on, the way the picture goes: out
-// through the blind spot, along the optic nerve, across the chiasm, up through the LGN, into the visual cortex.
+// along the optic nerve, in a blur, into the visual cortex.
 (function () {
   'use strict';
 
@@ -30,12 +30,12 @@
   var SLICES = [13, 7.5, 4.4, 2.7, 1.7, 1.25];   // the last one frames the view: trees at its edges, its middle open
   var CAM_Z0 = -0.6, CAM_Z1 = 1;      // the forest camera's depth just after the cut, and at the very end
   var HAZE = '#DDB57C', DARK = '#0E1726';
-  // Past the river the dive goes on, p from 1 to 2 (u = p - 1): out of the retina through the blind spot, a tracking
-  // shot along the optic nerve, the chiasm from above, up through the LGN and its radiation, and into the visual cortex,
-  // where the page's second half lies over it: V1, V2, then V4, and at rest by a capillary. Cuts hide in the dark again,
-  // and in the white of the myelin. The retina keeps its yellow; the cortex is grey, like Cajal's silver, with colour
+  // Past the river the dive goes on, p from 1 to 2 (u = p - 1): up into the dark of the roof, a quick tracking shot
+  // along the optic nerve, and into the white matter under the visual cortex and up out of it, where the page's second
+  // half lies over it: V1, V2, then V4, and at rest by a capillary. Cuts hide in the dark, and in the white of the
+  // myelin. (The chiasm and the LGN lie on the real way; the dive passes them in the blur.) The retina keeps its yellow; the cortex is grey, like Cajal's silver, with colour
   // only in the fibres (rose for this eye, teal for the other), in the blood, and in V4, where colour is seen.
-  var U_DARK = 0.012, U_LAKE = 0.07, U_NERVE = 0.13, U_CHIASM = 0.19, U_RISE = 0.26, U_V1 = 0.31, U_V2 = 0.5, U_V4 = 0.72, U_REST = 0.9;
+  var U_DARK = 0.03, U_RISE = 0.2, U_V1 = 0.31, U_V2 = 0.5, U_V4 = 0.72, U_REST = 0.9;
   var U_R0 = 0.72, U_R1 = 0.86;   // the pause in V4 where Plate III, adaptive resonance, plays out
   var ROSE = '#B57A8E', TEAL = '#5E9090', CHAZE = '#D7D8D9', MYELIN = '#F4F1EA';
 
@@ -832,19 +832,6 @@
       grow(nfl, fo, rnd, sx, sy, fo.pull + (rnd() - 0.5) * 0.6, Math.hypot(BLIND.x - sx, BLIND.y - sy) * 0.9, 0.0012, 0);
     }
     L.items.push({ path: nfl.path, fill: 'rgba(255,236,200,.2)', box: nfl.box });
-    // and, seen on the way out, this eye's fibres in rose: from all over the retina to the blind spot, arching
-    // around the fovea (the middle) rather than across it, thickening as they gather
-    var lake = new Ink();
-    for (i = 0; i < 260; i++) {
-      var a1 = rnd() * TAU, r1 = 0.2 + rnd() * 1.3, x1 = Math.cos(a1) * r1, y1 = Math.sin(a1) * r1, way = [[x1, y1]];
-      if (x1 > BLIND.x + 0.3 && Math.abs(y1) < 0.5) way.push([lerp(x1, 0, 0.5), (y1 < 0 ? -1 : 1) * (0.18 + Math.abs(y1) * 0.6 + rnd() * 0.06)]);   // around the fovea
-      way.push([lerp(BLIND.x, way[way.length - 1][0], 0.35), lerp(BLIND.y, way[way.length - 1][1], 0.3)]);
-      way.push([BLIND.x + (rnd() - 0.5) * 0.06, BLIND.y + (rnd() - 0.5) * 0.06]);
-      var fp = makeRiver(way), n1 = fp.length;
-      lake.taper(fp.map(function (q, j) { return [q[0], q[1], lerp(0.0018, 0.0042, j / (n1 - 1))]; }));
-    }
-    var lakeItem = { path: lake.path, fill: alpha('#C9849A', 0.85), box: lake.box, a: 0 };
-    L.items.push(lakeItem);
     g = ctx.createRadialGradient(BLIND.x, BLIND.y, 0, BLIND.x, BLIND.y, 0.16);
     g.addColorStop(0, '#FFF8E6'); g.addColorStop(0.25, '#FCEBB8'); g.addColorStop(0.6, '#F6D27E'); g.addColorStop(0.8, '#E9A548'); g.addColorStop(1, 'rgba(225,140,60,0)');
     L.items.push({ path: circle(BLIND.x, BLIND.y, 0.16), fill: g, box: [BLIND.x - 0.16, BLIND.y - 0.16, BLIND.x + 0.16, BLIND.y + 0.16] });
@@ -884,7 +871,6 @@
     });
 
     list.sort(function (a, b) { return a.h - b.h; });   // farthest (lowest) first
-    list.lake = lakeItem;
     return list;
   }
 
@@ -897,7 +883,7 @@
     return c;
   }
 
-  // While the fall (or the rise out of it to the lake) zooms quickly, it is drawn with fewer pixels, and sharp again
+  // While the fall zooms quickly, it is drawn with fewer pixels, and sharp again
   // as soon as it slows. Its thousands of shapes are what cost, and they cost about half as much with 0.6 of the
   // pixels; in the middle of a zoom nobody sees the softness. (How fast: the change in the roof's size, and our
   // drift across it, in screens per second; the pointer's sway alone never counts.)
@@ -915,30 +901,27 @@
   }
   function stillZoom() { zoom.low = false; zoom.at = 0; zoom.rate = 0; }
 
-  // look (on the way out, rising from the roof to the blind spot): how lit (e), how far the vignette opens (f),
-  // how dark it still is, and the layers above the roof not fading as we near them
-  function drawFall(cam, look) {
+  function drawFall(cam) {
     watchZoom(cam);
     rollC = Math.cos(cam.roll); rollS = Math.sin(cam.roll);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.fillStyle = '#0A0C14';
     ctx.fillRect(0, 0, W, H);
-    var e = look ? look.e : smooth(P_GLOW - 0.005, P_GLOW + 0.04, p), T = PT, i, L, d, s, a;
-    fall.lake.a = look ? look.fibres : 0;
+    var e = smooth(P_GLOW - 0.005, P_GLOW + 0.04, p), T = PT, i, L, d, s, a;
     if (e > 0) {
       for (i = 0; i < fall.length; i++) {
         L = fall[i]; d = cam.c - L.h;
         if (d < 0.0012) continue;
         s = F / d;
         a = L.size ? smooth(0.6, 2.5, L.size * s) : 1;
-        if (L.near && !look) a *= smooth(L.near * 0.15, L.near, d);   // things above the roof fade before they reach us
+        if (L.near) a *= smooth(L.near * 0.15, L.near, d);   // things above the roof fade before they reach us
         if (a < 0.01) continue;
         T.s = s; T.tx = C.x - cam.x * s; T.ty = C.y - cam.y * s;
         setT(T.s, T.tx, T.ty);
         drawItems(L.items, T, a);
       }
       // the light falls off towards the edges, as when you look through an ophthalmoscope
-      var f = look ? look.f : clamp((p - P_GLOW) / (P_CUT - P_GLOW), 0, 1);
+      var f = clamp((p - P_GLOW) / (P_CUT - P_GLOW), 0, 1);
       var v = ctx.createRadialGradient(C.x, C.y, halfDiag * lerp(0.1, 0.65, f), C.x, C.y, halfDiag * lerp(0.75, 1.6, f));
       v.addColorStop(0, 'rgba(10,12,20,0)'); v.addColorStop(1, 'rgba(10,12,20,.9)');
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -946,7 +929,7 @@
       ctx.fillRect(0, 0, W, H);
     }
     // dark until the light comes up, and dark again as we sink into the roof
-    var dark = look ? look.dark : Math.max(1 - e, smooth(0.006, 0.0018, cam.c - ROOF_H));
+    var dark = Math.max(1 - e, smooth(0.006, 0.0018, cam.c - ROOF_H));
     if (dark > 0) {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.fillStyle = alpha(p < P_GLOW + 0.05 ? DARK : '#160A0E', dark.toFixed(3));
@@ -1667,8 +1650,8 @@
       if (want && !sc.steps) { sc.steps = sc.make(); more = true; }
       else if (!want && sc.steps) { sc.steps = null; sc.clear(); }
     });
-    // (started in the chiasm, just what we arrive into; once there, just behind us and a screen or so ahead)
-    var on = u > U_CHIASM - 0.03, wx = cortex.wx = wxAt(clamp(u, U_V1, 1)), ahead = u < U_RISE ? 0.2 : 1.8;
+    // (started near the end of the forest, just what we arrive into; once there, just behind us and a screen or so ahead)
+    var on = u > U_DARK - 0.2, wx = cortex.wx = wxAt(clamp(u, U_V1, 1)), ahead = u < U_RISE ? 0.2 : 1.8;
     cortex.planes.forEach(function (pl) {
       var half = A * (pl.D - CZ) * 0.5 + 0.35, a = wx - half - 0.1, b = wx + half + ahead;
       pl.chunks.forEach(function (ch) {
@@ -1991,7 +1974,7 @@
   // ---------- the way on, from the retina to the cortex ----------
   // Planes again, each painted once as a cel, and a camera moving among them: wx and by, where it is across and up or
   // down; z, how far in; x and py, the sway after the pointer (which flattening takes the depth out of). A plane at
-  // depth D lies den = D - z in front of it. Retina yellow is left behind with the lake; from the nerve on it is grey.
+  // depth D lies den = D - z in front of it. Retina yellow is left behind in the forest; from the nerve on it is grey.
   var WC = { wx: 0, by: 0, z: 0, x: 0, py: 0, y: 0 };
   function wayCam(wx, by, z) {
     WC.wx = wx; WC.by = by; WC.z = z;
@@ -2064,25 +2047,9 @@
     }
   }
 
-  // ---------- out through the blind spot ----------
-  // Out of the roof (another cut in its dark), up over the retina seen from above as on the way down, across to the
-  // blind spot, where every one of this eye's fibres goes (they show now, in rose), and down into its pale lake.
-  var LC = { x: 0, y: 0, c: ROOF_H, roll: 0 }, LOOK = { e: 1, f: 0.6, dark: 0, fibres: 0 };
-  function drawLake(u) {
-    var t = clamp((u - U_DARK) / (U_LAKE - U_DARK), 0, 1), up = smooth(0, 0.45, t), go = smooth(0.12, 0.85, t), down = smooth(0.45, 1, t);
-    var h = Math.exp(lerp(lerp(Math.log(ROOF_H + 0.004), Math.log(1.9), up), Math.log(0.326), down));
-    LC.c = h;
-    LC.x = BLIND.x * go + ptr.x * 0.05 * (h - ROOF_H);
-    LC.y = BLIND.y * go + ptr.y * 0.04 * (h - ROOF_H);
-    LC.roll = reduce ? 0 : lerp(0.6, 0, smooth(0, 0.7, t));   // the spin of the way down, unwinding
-    LOOK.f = lerp(0.9, 0.55, up); LOOK.fibres = smooth(0.1, 0.45, t); LOOK.dark = 1 - smooth(0, 0.1, t);
-    drawFall(LC, LOOK);
-    rollC = 1; rollS = 0;
-    cover(MYELIN, smooth(0.88, 1, t));   // into the white of the disc: the fibres put on their myelin behind it
-  }
-
   // ---------- the optic nerve ----------
-  // Not a tunnel: a tracking shot alongside it, a cable of fibres, each axon in beads of white myelin with bare gaps
+  // Straight out of the roof's dark and along it in a blur, all the way to the cortex (the chiasm, where half the
+  // fibres cross, and the LGN go by unseen in the rush). Not a tunnel: a tracking shot alongside it, a cable of fibres, each axon in beads of white myelin with bare gaps
   // between them, at several depths, the nearest big and soft as they rush past. Each depth is a strip, a period long.
   var NERVE = [9, 5.2, 3.1, 1.9, 1.15, 0.5];
   function nerveSteps() {
@@ -2115,199 +2082,27 @@
     return steps;
   }
   function drawNerve(u) {
-    var e = clamp((u - U_LAKE) / (U_NERVE - U_LAKE), 0, 1), cam = wayCam(lerp(0, 4.2, e), 0.04 * Math.sin(e * 3.3), 0);
+    var e = clamp((u - U_DARK) / (U_RISE - U_DARK), 0, 1), cam = wayCam(lerp(0, 7, e), 0.04 * Math.sin(e * 3.3), 0);
     ensure(function () { return way.nerve.filter(Boolean).length === NERVE.length; });
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     var g = ctx.createLinearGradient(0, 0, 0, H);
     g.addColorStop(0, '#B4AEA9'); g.addColorStop(0.5, '#CBC6C0'); g.addColorStop(1, '#B2ACA6');
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
     NERVE.forEach(function (D, i) { drawTiled(way.nerve[i], D, cam, 1); });
-    cover(MYELIN, 1 - smooth(U_LAKE, U_LAKE + 0.01, u));
-    cover(CHAZE, smooth(U_NERVE - 0.01, U_NERVE, u));
-  }
-
-  // ---------- the chiasm, from above ----------
-  // After Cajal's drawing of 1898: the other eye's nerve comes in, teal. The fibres from the inner half of each retina
-  // cross to the other side and the outer half stays, so each tract behind it carries both eyes, side by side: each
-  // half of the brain gets one half of the world, from both eyes. We ride with the crossing ones. Map units.
-  var CHI = { c: [0, 0.2], L: [-3.9, -5], R: [3.9, -5], rose: [-4.9, 4.9], teal: [4.9, 4.9] };   // running on well past anything we see
-  function chiasmSteps() {
-    var steps = [];
-    // the floor under it: the brain's underside, pale, with the ring of arteries around the stalk of the pituitary
-    steps.push.apply(steps, celSteps([-6.6, -6, 6.6, 6], F / 3.9 * paintScale * 0.5, function () {
-      var rnd = rng(SEED + 61), ground = new Ink(), marks2 = new Ink(), blood = new Ink(), i;
-      ground.blob(0, 0, 7.5, 0, 0);   // wider than we ever see
-      for (i = 0; i < 420; i++) marks2.dot((rnd() - 0.5) * 13, (rnd() - 0.5) * 12, 0.01 + rnd() * 0.02);
-      marks2.blob(0, -0.75, 0.2, Math.PI / 2, 0.3); marks2.blob(-0.24, -1.55, 0.13, 0, 0.2); marks2.blob(0.24, -1.55, 0.13, 0, 0.2);
-      var ring = [];
-      for (i = 0; i <= 40; i++) { var a = i / 40 * TAU; ring.push([Math.cos(a) * 1.05 + 0.04 * Math.sin(a * 5), -0.7 + Math.sin(a) * 0.95, 0.022]); }
-      blood.taper(ring);
-      var o = { step: 0.03, wiggle: 0.3, taper: 0.7, spread: 0.6, lenK: 0.7, wK: 0.7, depth: 3, joint: true };
-      [[-0.9, 0.0, Math.PI + 0.4], [0.9, 0.0, -0.4], [-0.6, -1.5, Math.PI + 1.2], [0.6, -1.5, -1.2], [0, 0.25, Math.PI / 2]].forEach(function (v) { grow(blood, o, rnd, v[0], v[1], v[2], 1.1, 0.02, 0); });
-      return [[ground, '#D6D2CB', 0.15, '#C4BEB6'], [marks2, '#BDB7AF', 0.3], [blood, '#A44A4E', 0.2]];
-    }, function (cel) { way.chiasm.ground = cel; }));
-    // the nerves, the crossing and the tracts: painted twice, coarse where they are only seen from high up, fine around
-    // the crossing and our way out of it, where we come close
-    function tract() {
-      var rnd = rng(SEED + 60), sheath = new Ink(), inks = { rose: [new Ink(), new Ink()], teal: [new Ink(), new Ink()] }, i;
-      [[CHI.rose, CHI.c], [CHI.teal, CHI.c], [CHI.c, CHI.L], [CHI.c, CHI.R]].forEach(function (s) {
-        sheath.taper(makeRiver([s[0], [lerp(s[0][0], s[1][0], 0.5) + 0.06, lerp(s[0][1], s[1][1], 0.5) + 0.05], s[1]]).map(function (q) { return [q[0], q[1], 0.16]; }));
-      });
-      sheath.dot(CHI.c[0], CHI.c[1], 0.27);
-      ['rose', 'teal'].forEach(function (eye) {
-        var s0 = CHI[eye], dx = CHI.c[0] - s0[0], dy = CHI.c[1] - s0[1], dl = Math.hypot(dx, dy), nx = -dy / dl, ny = dx / dl;
-        for (i = 0; i < 46; i++) {
-          var o = (i + rnd()) / 46 * 2 - 1, inner = eye === 'rose' ? o * nx > 0 : o * nx < 0;   // the half towards the midline crosses
-          var end = (eye === 'rose') === inner ? CHI.R : CHI.L, tx = end[0] - CHI.c[0], ty = end[1] - CHI.c[1], tl = Math.hypot(tx, ty), lat = (rnd() - 0.5) * 0.26;
-          var way2 = [[s0[0] + nx * o * 0.12, s0[1] + ny * o * 0.12], [lerp(s0[0], CHI.c[0], 0.4) + nx * o * 0.12, lerp(s0[1], CHI.c[1], 0.4) + ny * o * 0.12],
-            [lerp(s0[0], CHI.c[0], 0.8) + nx * o * 0.11, lerp(s0[1], CHI.c[1], 0.8) + ny * o * 0.11], [CHI.c[0] + (rnd() - 0.5) * 0.24, CHI.c[1] + (rnd() - 0.5) * 0.16],
-            [CHI.c[0] + tx * 0.25 - ty / tl * lat, CHI.c[1] + ty * 0.25 + tx / tl * lat], [CHI.c[0] + tx * 0.6 - ty / tl * lat * 1.05, CHI.c[1] + ty * 0.6 + tx / tl * lat * 1.05],
-            [end[0] - ty / tl * lat * 1.1, end[1] + tx / tl * lat * 1.1]];
-          var fp = makeRiver(way2);
-          inks[eye][i % 2].taper(fp.map(function (q, j) { return [q[0], q[1], 0.0065 * (1 - 0.3 * Math.abs(j / (fp.length - 1) - 0.5))]; }));
-        }
-      });
-      return [[sheath, '#E9E5DF', 0.1, '#B9B2A9'], [inks.teal[0], TEAL, 0.15], [inks.rose[0], ROSE, 0.15], [inks.teal[1], TEAL, 0.15], [inks.rose[1], ROSE, 0.15]];
-    }
-    steps.push.apply(steps, celSteps([-4.7, -4.4, 4.7, 4.2], F / 2.8 * paintScale * 0.6, tract, function (cel) { way.chiasm.tract = cel; }));
-    steps.push.apply(steps, celSteps([-1.8, -2.5, 2.8, 1.6], F / 1.6 * paintScale * 0.72, tract, function (cel) { way.chiasm.near = cel; }));
-    return steps;
-  }
-  // our path over it: along this eye's nerve, into the crossing, out along the other side's tract
-  var CHI_PATH = [[-1.5, 1.6], [-0.75, 0.9], [0, 0.2], [0.6, -0.55], [1.15, -1.3]];
-  function drawChiasm(u, now) {
-    var e = clamp((u - U_NERVE) / (U_CHIASM - U_NERVE), 0, 1), at = riverAt(way.chiasm.path, e), cam = wayCam(at[0], at[1], lerp(0.4, 1.6, easeInOut(e))), T = PT;
-    ensure(function () { return way.chiasm.tract && way.chiasm.ground && way.chiasm.near; });
-    rollC = Math.cos(0.12 * (e - 0.5)); rollS = Math.sin(0.12 * (e - 0.5));   // a little turn as we go: the X stays an X, as Cajal drew it
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.fillStyle = '#CEC9C2'; ctx.fillRect(0, 0, W, H);
-    if (view(4.6, cam, T) > 0.05) { setT(T.s, T.tx, T.ty); drawItems([way.chiasm.ground].filter(Boolean), T, 1); }
-    if (view(3.2, cam, T) > 0.05) { setT(T.s, T.tx, T.ty); drawItems([way.chiasm.tract, way.chiasm.near].filter(Boolean), T, 1); }
-    if (view(2.3, cam, T) > 0.05) { setT(T.s, T.tx, T.ty); drawItems(way.chiasm.motes, T, smooth(0.15, 0.5, 2.3 - cam.z)); }
-    rollC = 1; rollS = 0;
-    cover(CHAZE, 1 - smooth(U_NERVE, U_NERVE + 0.01, u));
-    cover('#17151A', smooth(U_CHIASM - 0.012, U_CHIASM, u));   // the tract dives under, into the dark
-  }
-
-  // ---------- up through the LGN, and its radiation ----------
-  // Edge on: the lateral geniculate, six layers bent like a knee, the two eyes in alternating bands (this eye's in 1, 4
-  // and 6; the lowest two of big cells, for motion, the upper four of small ones, for form and colour). The tract's
-  // fibres come in from below and end in their own eye's band; a new fan leaves the top, the optic radiation, and
-  // rises to the white matter under the cortex. So do we, with the signals running up the fibres.
-  var KNEE = { x: 0, y: 1.3, r0: 0.3, dr: 0.068 }, KNEE_EYE = [1, 0, 0, 1, 0, 1];
-  function kneeAt(layer, a) { var r = KNEE.r0 + layer * KNEE.dr; return [KNEE.x + Math.cos(a) * r, KNEE.y + Math.sin(a) * r]; }
-  function radiationPath(rnd, spread) {
-    var a = lerp(215, 325, rnd()) * Math.PI / 180, s = kneeAt(5.4, a), ex = lerp(-2.3, 2.3, (a * 180 / Math.PI - 215) / 110) * spread + (rnd() - 0.5) * 0.5;
-    var pts = [s, [s[0] + Math.cos(a) * 0.25, s[1] + Math.sin(a) * 0.3]];
-    if (a < 4.2 && rnd() < 0.6) pts.push([s[0] - 0.55 - rnd() * 0.3, s[1] - 0.15], [s[0] - 0.4, s[1] - 0.75]);   // Meyer's loop: out forward first
-    pts.push([lerp(s[0], ex, 0.55), -1.1 + (rnd() - 0.5) * 0.3], [ex, -2.5], [ex + (rnd() - 0.5) * 0.2, -3.4]);
-    return makeRiver(pts);
-  }
-  function riseSteps() {
-    var steps = [];
-    function white(ink, x0, x1, y) {   // the white matter the radiation runs into: its lower edge uneven
-      var P = ink.cur(), n = 60, i;
-      P.moveTo(x1, y - 3);
-      for (i = 0; i <= n; i++) { var x = lerp(x1, x0, i / n); P.lineTo(x, y + 0.08 * Math.sin(x * 2.3) + 0.04 * Math.sin(x * 7.1)); }
-      P.lineTo(x0, y - 3); P.closePath(); ink.fit(x0, y - 3, 0); ink.fit(x1, y + 0.15, 0);
-    }
-    steps.push.apply(steps, celSteps([-2.5, -3.8, 2.5, 2.7], F / 2 * paintScale * 0.68, function () {
-      var rnd = rng(SEED + 70), band = [new Ink(), new Ink()], cells = new Ink(), fin = [new Ink(), new Ink()], rad = new Ink(), wm = new Ink(), i, j;
-      for (i = 0; i < 6; i++) {
-        var arc = [];
-        for (j = 0; j <= 48; j++) { var q = kneeAt(i, lerp(200, 340, j / 48) * Math.PI / 180); arc.push([q[0], q[1], 0.026 * Math.sin(Math.PI * (0.06 + 0.88 * j / 48))]); }
-        band[KNEE_EYE[i]].taper(arc);
-        for (j = 0; j < (i < 2 ? 34 : 56); j++) { var c = kneeAt(i + (rnd() - 0.5) * 0.5, lerp(203, 337, (j + rnd()) / (i < 2 ? 34 : 56)) * Math.PI / 180); cells.blob(c[0], c[1], i < 2 ? 0.012 : 0.0075, -Math.PI / 2, 0.3); }
-      }
-      // the tract's fibres, each to a band of its own eye, ending in a little bush
-      var bush = { step: 0.008, wiggle: 0.5, taper: 0.4, spread: 0.9, lenK: 0.6, wK: 0.65, depth: 2 };
-      for (i = 0; i < 70; i++) {
-        var eye = i % 2, layers = [0, 1, 2, 3, 4, 5].filter(function (l) { return KNEE_EYE[l] === eye; }), l = layers[Math.floor(rnd() * layers.length)];
-        var a = lerp(212, 328, rnd()) * Math.PI / 180, end = kneeAt(l, a), x0 = (rnd() - 0.5) * 1.6;
-        var fp = makeRiver([[x0, 2.8], [x0 * 0.5, 2.1], [KNEE.x + (end[0] - KNEE.x) * 0.3, KNEE.y + 0.15], [KNEE.x + (end[0] - KNEE.x) * 0.8, KNEE.y + (end[1] - KNEE.y) * 0.8], end]);
-        fin[eye].taper(fp.map(function (q) { return [q[0], q[1], 0.0034]; }));
-        for (j = 0; j < 3; j++) grow(fin[eye], bush, rnd, end[0], end[1], a + (j - 1) * 0.9, 0.035, 0.002, 0);
-      }
-      // the radiation, out of the top and up into the white
-      way.rise.paths = [];
-      for (i = 0; i < 130; i++) {
-        var rp = radiationPath(rnd, 1);
-        rad.taper(rp.map(function (q, k) { return [q[0], q[1], lerp(0.0032, 0.0048, k / (rp.length - 1))]; }));
-        if (i % 3 === 0) way.rise.paths.push(rp);
-      }
-      white(wm, -2.6, 2.6, -2.75);
-      return [[band[1], mix(ROSE, '#E2DED8', 0.5), 0.1], [band[0], mix(TEAL, '#E2DED8', 0.5), 0.1], [rad, '#7E7873', 0.3], [fin[0], TEAL, 0.2], [fin[1], ROSE, 0.2],
-        [cells, '#45403E', 0.15], [wm, MYELIN, 0.05, '#CFC9C0']];
-    }, function (cel) { way.rise.main = cel; }));
-    steps.push.apply(steps, celSteps([-5, -6, 5, 4.6], F / 4.5 * paintScale * 0.5, function () {
-      var rnd = rng(SEED + 71), rad = new Ink(), wm = new Ink(), i;
-      for (i = 0; i < 160; i++) {
-        var rp = radiationPath(rnd, 1.9).map(function (q) { return [q[0] * 1.6, q[1] * 1.25 - 0.4, 0.008]; });
-        rad.taper(rp);
-      }
-      white(wm, -5.1, 5.1, -4.1);
-      return [[rad, mix('#7E7873', CHAZE, 0.5), 0.3], [wm, MYELIN, 0.05, '#D6D1C9']];
-    }, function (cel) { way.rise.far = cel; }));
-    steps.push.apply(steps, celSteps([-1.7, -3.8, 1.7, 2.7], F / 1.15 * paintScale * 0.3, function () {
-      var rnd = rng(SEED + 72), rad = new Ink(), i;
-      for (i = 0; i < 9; i++) {
-        var x = lerp(-1.5, 1.5, (i + rnd()) / 9), rp = makeRiver([[x + 0.2, 2.8], [x, 1], [x + (rnd() - 0.5) * 0.4, -0.8], [x * 1.3, -2.4], [x * 1.4, -3.8]]);
-        rad.taper(rp.map(function (q) { return [q[0], q[1], 0.012]; }));
-      }
-      return [[rad, '#8A847E', 0.2]];
-    }, function (cel) { way.rise.near = cel; }, { blur: 4 }));
-    return steps;
-  }
-  function drawRise(u, now) {
-    var e = clamp((u - U_CHIASM) / (U_RISE - U_CHIASM), 0, 1), cam = wayCam(lerp(0, 0.25, e), lerp(1.55, -3.05, easeInOut(e)), 0), T = PT, i;
-    var R = way.rise;
-    ensure(function () { return R.main && R.far && R.near; });
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    var g = ctx.createLinearGradient(0, 0, 0, H);
-    g.addColorStop(0, mix('#D9D5CF', MYELIN, smooth(0.5, 1, e))); g.addColorStop(1, '#C3BEB7');
-    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-    [[4.5, R.far], [2, R.main]].forEach(function (pl) { if (pl[1] && view(pl[0], cam, T) > 0.05) { setT(T.s, T.tx, T.ty); drawItems([pl[1]], T, 1); } });
-    // the signals, rising along the fibres
-    if (!reduce && R.paths) {
-      view(2, cam, T); setT(T.s, T.tx, T.ty);
-      ctx.fillStyle = 'rgba(255,250,240,.9)';
-      for (i = 0; i < R.paths.length; i++) {
-        var pth = R.paths[i], f = ((now * 0.00012 * (0.8 + (i % 5) * 0.12) + i * 0.137) % 1) * (pth.length - 1), q = pth[Math.floor(f)];
-        ctx.beginPath(); ctx.arc(q[0], q[1], 0.007, 0, TAU); ctx.fill();
-      }
-    }
-    if (R.near && view(1.15, cam, T) > 0.05) { setT(T.s, T.tx, T.ty); drawItems([R.near], T, 1); }
-    cover('#17151A', 1 - smooth(U_CHIASM, U_CHIASM + 0.008, u));
-    cover(MYELIN, smooth(U_RISE - 0.014, U_RISE, u));   // into the white matter
+    cover('#160A0E', 1 - smooth(U_DARK, U_DARK + 0.02, u));   // out of the dark of the roof
+    cover(MYELIN, smooth(U_RISE - 0.03, U_RISE, u));   // and on into the white matter, where the fibres fan out under the cortex
   }
 
   function buildWay() {
-    var rnd = rng(SEED + 59), motes = new Ink(), i, k;
-    way = { nerve: [], chiasm: { path: makeRiver(CHI_PATH) }, rise: {} };
+    way = { nerve: [] };
     way.scenes = [
-      { u0: U_LAKE, u1: U_NERVE, lead: 0.25, make: nerveSteps, steps: null, clear: function () { way.nerve.forEach(free); way.nerve = []; } },
-      { u0: U_NERVE, u1: U_CHIASM, make: chiasmSteps, steps: null, clear: function () { free(way.chiasm.ground); free(way.chiasm.tract); free(way.chiasm.near); way.chiasm.ground = way.chiasm.tract = way.chiasm.near = null; } },
-      { u0: U_CHIASM, u1: U_RISE, make: riseSteps, steps: null, clear: function () { free(way.rise.main); free(way.rise.far); free(way.rise.near); way.rise = {}; } }
+      { u0: U_DARK, u1: U_RISE, lead: 0.25, make: nerveSteps, steps: null, clear: function () { way.nerve.forEach(free); way.nerve = []; } }
     ];
-    // loose strands drifting just under us over the chiasm
-    for (i = 0; i < 26; i++) {
-      var x = (rnd() - 0.5) * 6, y = (rnd() - 0.5) * 6, a = rnd() * TAU, pts = [];
-      for (k = 0; k <= 16; k++) { a += (rnd() - 0.5) * 0.5; x += Math.cos(a) * 0.02; y += Math.sin(a) * 0.02; pts.push([x, y, 0.0025]); }
-      motes.taper(pts);
-    }
-    way.chiasm.motes = [{ path: motes.path, fill: 'rgba(90,84,80,.3)', box: motes.box }];
   }
   function wayNext() {
     for (var i = 0; way && i < way.scenes.length; i++) if (way.scenes[i].steps && way.scenes[i].steps.length) return way.scenes[i].steps;
     return null;
   }
-  function drawWay(u, now) {
-    if (u < U_LAKE) drawLake(u);
-    else if (u < U_NERVE) drawNerve(u);
-    else if (u < U_CHIASM) drawChiasm(u, now);
-    else drawRise(u, now);
-  }
-
   // ---------- the visual cortex ----------
   // The retina was a warm, tropical forest; the cortex is a birch wood in snow. Its pyramidal cells are the birches:
   // white trunks with dark marks, bare dark twigs (Cajal's black ink), a little snow caught in their crowns; the white
@@ -2970,7 +2765,7 @@
   function render(now) {
     if (p < 1 + U_RISE) hidePlate3();
     if (forest) keep(p - 1);
-    var u = p - 1, falling = p >= P_PUPIL && p < P_CUT || u >= U_DARK && u < U_LAKE;
+    var u = p - 1, falling = p >= P_PUPIL && p < P_CUT;
     if (!falling) stillZoom();
     useScale(p < P_PUPIL ? dprEye : falling && zoom.low ? dprIn * ZOOM_LOW : dprIn);   // (see watchZoom)
     ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -2978,7 +2773,7 @@
     rollC = 1; rollS = 0;
     if (p < P_PUPIL) { hidePlate(); drawEye(eyeCam(p + (P_DIVE + 0.024 - p) * root.tease), now); return; }
     if (p < P_CUT) { hidePlate(); drawFall(fallCam(p)); return; }
-    if (u >= U_DARK && u < U_RISE) { hidePlate(); drawWay(u, now); return; }
+    if (u >= U_DARK && u < U_RISE) { hidePlate(); drawNerve(u); return; }
     if (u >= U_RISE) {
       world = cortex;
       var cc = cortexCam(u);
@@ -3267,7 +3062,7 @@
       function add(it) { if (it && it.img) px += it.img.width * it.img.height; }
       if (forest) { forest.planes.forEach(function (pl) { pl.items.forEach(add); }); add(forest.veil); forest.grove.forEach(function (t) { add(t.cel); }); }
       var fpx = px; px = 0;
-      if (way) { way.nerve.forEach(add); add(way.chiasm.ground); add(way.chiasm.tract); add(way.chiasm.near); add(way.rise.main); add(way.rise.far); add(way.rise.near); }
+      if (way) { way.nerve.forEach(add); }
       wpx = px; px = 0;
       if (cortex) cortex.chunks.forEach(function (ch) { add(ch.cel); add(ch.col); });
       cpx = px; px = fpx;
