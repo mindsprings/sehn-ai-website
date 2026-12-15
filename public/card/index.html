@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Your free contact card · sehn.ai</title>
+  <meta name="description" content="Make your own contact card in a minute: one link and QR code with your phone, WhatsApp, email and LinkedIn. Free, no app, no sign-up, nothing stored.">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://sehn.ai/card/">
+  <meta name="theme-color" content="#FFFFFF">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sehn.ai/card/">
+  <meta property="og:site_name" content="sehn.ai">
+  <meta property="og:title" content="A contact card for founders">
+  <meta property="og:description" content="One link and QR code with your phone, WhatsApp, email and LinkedIn. Free, no app, no sign-up.">
+  <meta property="og:image" content="https://sehn.ai/og-image.png">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="fonts/mulish-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/mulish-800.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face { font-family: "Mulish"; src: url("fonts/mulish-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+    @font-face { font-family: "Mulish"; src: url("fonts/mulish-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+    @font-face { font-family: "Mulish"; src: url("fonts/mulish-800.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+
+    :root { --ink: #111111; --grey: #6B6B6B; --line: #E4E4E4; --pink: #EC8DB4; --pink-dark: #C2457A; --petrol: #6FC9C2; --tint: #FDF0F5; }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: #FFFFFF; color: var(--ink); font: 400 17px/1.5 "Mulish", system-ui, -apple-system, "Segoe UI", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid var(--petrol); outline-offset: 2px; }
+    .page { max-width: 620px; margin: 0 auto; padding: 18px 22px 40px; padding-left: max(22px, env(safe-area-inset-left)); padding-right: max(22px, env(safe-area-inset-right)); }
+
+    .top { padding-bottom: 12px; border-bottom: 3px solid var(--pink); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; }
+    .brand svg { width: 40px; height: 24px; display: block; }
+    .brand .word { font-weight: 800; font-size: 19px; letter-spacing: -0.01em; }
+    .brand .word span { color: var(--grey); font-weight: 700; }
+    .top .mine { font-weight: 700; color: var(--pink-dark); font-size: 15px; text-decoration: none; }
+
+    h1 { font-weight: 800; font-size: clamp(30px, 8vw, 42px); line-height: 1.08; letter-spacing: -0.02em; margin: 28px 0 10px; }
+    h2 { margin: 0; font-weight: 800; font-size: 25px; line-height: 1.15; letter-spacing: -0.01em; }
+    .lead { margin: 0 0 18px; }
+
+    /* card */
+    .who { display: flex; align-items: center; gap: 16px; margin: 28px 0 14px; }
+    .ini { width: 84px; height: 84px; flex: none; background: var(--pink); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 32px; letter-spacing: -0.02em; }
+    .who h1 { margin: 0; font-size: clamp(26px, 7vw, 36px); overflow-wrap: anywhere; }
+    .who .role { margin: 3px 0 0; color: var(--pink-dark); font-weight: 700; overflow-wrap: anywhere; }
+    .rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+    .rows li { border-bottom: 1px solid var(--line); }
+    .rows a { display: grid; grid-template-columns: 96px 1fr auto; align-items: center; gap: 10px; min-height: 54px; padding: 8px 4px; text-decoration: none; }
+    .rows a:hover { background: var(--tint); }
+    .rows .k { color: var(--grey); font-size: 15px; }
+    .rows .v { font-weight: 700; overflow-wrap: anywhere; }
+    .rows .go { color: var(--pink-dark); font-weight: 800; }
+
+    .save, .alt { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 54px; margin-top: 12px; padding: 12px 18px; background: var(--pink); color: var(--ink); text-decoration: none; font: 800 17px/1.2 "Mulish", system-ui, sans-serif; border: 0; border-radius: 0; cursor: pointer; text-align: center; }
+    .save:hover { background: #E679A6; }
+    .alt { background: #FFFFFF; border: 2px solid var(--ink); }
+    .alt:hover { background: var(--tint); }
+    .fine { color: var(--grey); font-size: 13px; margin: 10px 0 0; }
+    .ok { color: var(--ink); font-weight: 700; margin: 10px 0 0; }
+
+    /* owner panel */
+    .owner { margin: 24px 0 8px; padding: 16px 0 6px; border-top: 3px solid var(--petrol); border-bottom: 3px solid var(--petrol); }
+    .owner p { margin: 8px 0 0; }
+    .qrbig { width: 100%; max-width: 300px; margin: 16px auto 4px; display: block; aspect-ratio: 1; }
+    .qrbig svg { width: 100%; height: 100%; display: block; }
+    .twocol { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; }
+    details.more summary { list-style: none; cursor: pointer; color: var(--pink-dark); font-weight: 700; padding: 14px 0 4px; display: inline-block; }
+    details.more summary::-webkit-details-marker { display: none; }
+    details.more summary::after { content: " ↓"; }
+    details.more[open] summary::after { content: " ↑"; }
+    .qrsmall { width: 200px; max-width: 60%; aspect-ratio: 1; margin: 10px 0 0; }
+    .qrsmall svg { width: 100%; height: 100%; display: block; }
+
+    /* forms */
+    .send, .make { margin-top: 40px; padding-top: 18px; border-top: 3px solid var(--pink); }
+    .send > p, .make > p { margin: 8px 0 16px; }
+    .field { display: block; margin-bottom: 12px; }
+    .field span { display: block; color: var(--grey); font-size: 15px; margin-bottom: 4px; }
+    .field input[type=text], .field input[type=tel], .field input[type=email], .field input:not([type]) { width: 100%; min-height: 50px; padding: 10px 12px; font: 400 17px/1.3 "Mulish", system-ui, sans-serif; color: var(--ink); border: 1px solid #BDBDBD; border-radius: 0; background: #FFFFFF; -webkit-appearance: none; appearance: none; }
+    .field input:focus { outline: 3px solid var(--petrol); outline-offset: 0; border-color: var(--ink); }
+    .check { display: flex; align-items: center; gap: 10px; min-height: 44px; margin: -4px 0 8px; cursor: pointer; }
+    .check input { width: 20px; height: 20px; accent-color: var(--pink-dark); margin: 0; }
+    .err { color: var(--pink-dark); font-weight: 700; margin: 4px 0 0; }
+    .err:empty { display: none; }
+    .or { margin: 26px 0 0; padding-top: 16px; border-top: 1px solid var(--line); }
+    .or p:first-child { margin: 0 0 4px; font-weight: 700; }
+
+    footer { margin-top: 44px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--grey); font-size: 14px; }
+    footer p { margin: 0 0 8px; }
+    footer a { color: var(--grey); }
+    .broken { margin-top: 30px; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="top">
+      <a class="brand" href="/card/" aria-label="Make your own card">
+        <svg viewBox="96 62 214 126" aria-hidden="true"><defs><radialGradient id="irisC" cx="0.42" cy="0.38"><stop offset="0" stop-color="#F7D3DE"/><stop offset="0.65" stop-color="#E7A1B6"/><stop offset="1" stop-color="#8E2F55"/></radialGradient></defs><circle cx="200" cy="138" r="34" fill="url(#irisC)"/><circle cx="200" cy="138" r="13" fill="#0E1726"/><path d="M188,118 Q190,126 197,128 Q190,130 188,138 Q186,130 179,128 Q186,126 188,118 Z" fill="#FFF8EC"/><path d="M104,146 Q200,58 296,146" fill="none" stroke="#16202E" stroke-width="9" stroke-linecap="round"/><path d="M118,152 Q200,196 282,152" fill="none" stroke="#16202E" stroke-width="6" stroke-linecap="round" opacity="0.7"/><g fill="none" stroke="#16202E" stroke-width="6" stroke-linecap="round"><path d="M238,109 Q243,90 256,82"/><path d="M258,118 Q266,100 280,96"/><path d="M277,130 Q288,116 302,114"/></g></svg>
+        <span class="word">sehn.ai<span>/card</span></span>
+      </a>
+      <a class="mine" id="my-link" href="#" hidden>My card</a>
+    </header>
+
+    <main>
+      <!-- 1. A card (someone's link) -->
+      <section id="v-card" hidden>
+        <div class="who">
+          <div class="ini" id="c-ini" aria-hidden="true"></div>
+          <div><h1 id="c-name"></h1><p class="role" id="c-role"></p></div>
+        </div>
+        <ul class="rows" id="c-rows"></ul>
+        <button type="button" class="save" id="c-save">Save contact</button>
+
+        <!-- owner tools: only on the owner's phone -->
+        <section class="owner" id="owner" hidden aria-labelledby="owner-t">
+          <h2 id="owner-t">This is your card</h2>
+          <p>Show this QR code. People scan it, see your card, save your contact and can send you theirs.</p>
+          <div class="qrbig" id="o-qr" role="img" aria-label="QR code with the link to your card"></div>
+          <div class="twocol">
+            <button type="button" class="save" id="o-share">Share link</button>
+            <button type="button" class="alt" id="o-copy">Copy link</button>
+          </div>
+          <button type="button" class="alt" id="o-lock">Lock-screen image with your QR</button>
+          <p class="ok" id="o-msg" role="status"></p>
+          <p class="fine">Your card lives in this link and on this phone. We store nothing. Keep the link: add this page to your home screen, or save the link in your notes.</p>
+          <details class="more">
+            <summary>More</summary>
+            <p>Offline QR: people scan it and save your contact directly, without opening a page.</p>
+            <div class="qrsmall" id="o-vqr" role="img" aria-label="QR code that saves your contact"></div>
+            <button type="button" class="alt" id="o-edit">Change my details</button>
+            <button type="button" class="alt" id="o-forget">Remove my card from this phone</button>
+          </details>
+          <p class="fine" id="o-back" hidden></p>
+        </section>
+
+        <!-- visitors: send your contact to the owner -->
+        <section class="send" id="send-box" aria-labelledby="send-t">
+          <h2 id="send-t"></h2>
+          <p>Fill in what you like. It opens in your own WhatsApp, SMS or email app; this page stores nothing.</p>
+          <form id="send" novalidate>
+            <label class="field"><span>Your name *</span><input name="name" autocomplete="name"></label>
+            <label class="field"><span>Company</span><input name="company" autocomplete="organization"></label>
+            <label class="field"><span>Phone</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+1 415 555 0123"></label>
+            <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" inputmode="email"></label>
+            <label class="field"><span>LinkedIn</span><input name="linkedin" inputmode="url" placeholder="linkedin.com/in/…" autocapitalize="off"></label>
+            <label class="field"><span>Where did we meet?</span><input name="met" placeholder="e.g. Humanoids Summit"></label>
+            <p class="err" id="send-err" role="alert"></p>
+            <button type="submit" value="wa" class="save" id="s-wa">Send by WhatsApp</button>
+            <button type="submit" value="sms" class="alt" id="s-sms">Send by SMS</button>
+            <button type="submit" value="mail" class="alt" id="s-mail">Send by email</button>
+          </form>
+          <div class="or">
+            <p>Want a card like this?</p>
+            <button type="button" class="alt" id="s-make">Make me a card like this</button>
+            <p class="fine">Free. It uses the details above. No app, no sign-up.</p>
+          </div>
+        </section>
+      </section>
+
+      <!-- 2. Make / change your card -->
+      <section id="v-make" hidden>
+        <h1 id="m-title">Make your contact card</h1>
+        <p class="lead">One link and QR code with your phone, WhatsApp, email and LinkedIn. Free, no app, no sign-up. Your details live only in your link and on your phone; we store nothing.</p>
+        <form id="make" novalidate>
+          <label class="field"><span>Your name *</span><input name="n" autocomplete="name" maxlength="60"></label>
+          <label class="field"><span>Role</span><input name="t" autocomplete="organization-title" maxlength="60" placeholder="e.g. Co-founder & CEO"></label>
+          <label class="field"><span>Company</span><input name="o" autocomplete="organization" maxlength="60"></label>
+          <label class="field"><span>Phone (with country code)</span><input name="p" type="tel" autocomplete="tel" inputmode="tel" maxlength="25" placeholder="+1 415 555 0123"></label>
+          <label class="check"><input type="checkbox" name="wsame" checked> WhatsApp on this number</label>
+          <label class="field" id="m-wa-f" hidden><span>WhatsApp number (leave empty if none)</span><input name="w" type="tel" inputmode="tel" maxlength="25" placeholder="+43 660 123 4567"></label>
+          <label class="field"><span>Email</span><input name="e" type="email" autocomplete="email" inputmode="email" maxlength="80"></label>
+          <label class="field"><span>LinkedIn</span><input name="l" inputmode="url" autocapitalize="off" maxlength="120" placeholder="linkedin.com/in/…"></label>
+          <label class="field"><span>Website</span><input name="u" inputmode="url" autocapitalize="off" maxlength="80" placeholder="yourcompany.com"></label>
+          <p class="err" id="make-err" role="alert"></p>
+          <button type="submit" class="save">Create my card</button>
+          <p class="fine">You can change it any time; you then get a new link and QR code.</p>
+        </form>
+      </section>
+
+      <!-- 3. Broken link -->
+      <section id="v-broken" class="broken" hidden>
+        <h1>This card link is incomplete</h1>
+        <p class="lead">Part of the link may be missing. Ask the person to send it again, or make your own card.</p>
+        <a class="save" href="/card/">Make my card</a>
+      </section>
+    </main>
+
+    <footer>
+      <p id="f-note" hidden>The owner wrote these details; sehn.ai does not check them.</p>
+      <p>Free contact cards by <a href="https://sehn.ai/">sehn.ai</a>. We build a brain-inspired visual system for robots.</p>
+      <p><a href="/card/">Make your own card</a> · <a href="/imprint.html">Imprint &amp; privacy</a></p>
+      <p><a href="#" id="f-mine" hidden>This is my card: keep it on this phone</a></p>
+    </footer>
+  </div>
+
+  <script src="vendor/qrcode.js"></script>
+  <script src="card.js"></script>
+</body>
+</html>
